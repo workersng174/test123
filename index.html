@@ -1,0 +1,4328 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#050607" id="themeColorMeta">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Панель</title>
+  <style>
+  /* ===== DARK THEME (default) ===== */
+  :root,
+  [data-theme="dark"] {
+    --bg1: #050607;
+    --bg2: #07090b;
+    --bg-grad: radial-gradient(900px 700px at 20% 10%, rgba(34,197,94,.04), transparent 60%),
+               radial-gradient(800px 600px at 85% 20%, rgba(255,255,255,.025), transparent 60%),
+               linear-gradient(180deg, #050607, #07090b);
+
+    --panel: rgba(16,18,20,.90);
+    --panel2: rgba(12,14,16,.80);
+    --panel-border: rgba(255,255,255,.08);
+    --panel-border-hover: rgba(255,255,255,.16);
+
+    --text: #f3f4f6;
+    --text-secondary: rgba(243,244,246,.65);
+    --muted: #a1a7b3;
+    --line: rgba(255,255,255,.07);
+
+    --shadow: 0 20px 60px rgba(0,0,0,.7), 0 4px 16px rgba(0,0,0,.4);
+    --shadow-sm: 0 4px 16px rgba(0,0,0,.4);
+    --shadow-hover: 0 24px 80px rgba(0,0,0,.8), 0 6px 20px rgba(0,0,0,.5);
+    --card-glow: inset 0 1px 0 rgba(255,255,255,.04);
+
+    --ok: #22c55e;
+    --ok-bg: rgba(34,197,94,.12);
+    --ok-border: rgba(34,197,94,.32);
+    --ok-text: #d6ffe4;
+
+    --warn: #f59e0b;
+    --warnBg: rgba(245,158,11,.14);
+    --warnLine: rgba(245,158,11,.35);
+
+    --danger: #ef4444;
+    --dangerBg: rgba(239,68,68,.14);
+    --dangerLine: rgba(239,68,68,.35);
+
+    --modal-bg: linear-gradient(160deg, rgba(18,20,22,.97), rgba(7,9,11,.95));
+    --modal-head-bg: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
+    --backdrop-blur: blur(24px);
+
+    --field-bg: rgba(8,10,12,.72);
+    --field-border: rgba(255,255,255,.07);
+    --input-bg: rgba(14,17,20,.80);
+
+    --msg-user-bg: rgba(34,197,94,.15);
+    --msg-user-border: rgba(34,197,94,.25);
+    --msg-user-text: #dcffe8;
+    --msg-support-bg: rgba(255,255,255,.08);
+    --msg-support-border: rgba(255,255,255,.12);
+    --msg-support-text: #f3f4f6;
+
+    --ctx-bg: rgba(10,12,14,.96);
+    --ctx-border: rgba(255,255,255,.12);
+    --ctx-shadow: 0 20px 60px rgba(0,0,0,.7);
+    --ctx-hover: rgba(255,255,255,.07);
+    --ctx-danger-hover: rgba(239,68,68,.15);
+
+    --theme-icon-sun: inline;
+    --theme-icon-moon: none;
+
+    --radius: 18px;
+    --radius-sm: 14px;
+    --radius-xs: 12px;
+  }
+
+  /* ===== LIGHT THEME ===== */
+  [data-theme="light"] {
+    --bg1: #F5F7F9;
+    --bg2: #EDF0F4;
+    --bg-grad: radial-gradient(900px 700px at 20% 10%, rgba(34,197,94,.07), transparent 60%),
+               radial-gradient(800px 600px at 85% 20%, rgba(100,150,255,.05), transparent 60%),
+               linear-gradient(180deg, #F5F7F9, #EDF0F4);
+
+    --panel: rgba(255,255,255,.96);
+    --panel2: rgba(250,251,253,.97);
+    --panel-border: rgba(0,0,0,.07);
+    --panel-border-hover: rgba(0,0,0,.13);
+
+    --text: #111827;
+    --text-secondary: rgba(17,24,39,.60);
+    --muted: #6b7280;
+    --line: rgba(0,0,0,.05);
+
+    --shadow: 0 4px 20px rgba(0,0,0,.07), 0 1px 4px rgba(0,0,0,.05), 0 0 0 1px rgba(0,0,0,.04);
+    --shadow-sm: 0 2px 10px rgba(0,0,0,.07), 0 0 0 1px rgba(0,0,0,.04);
+    --shadow-hover: 0 8px 36px rgba(0,0,0,.11), 0 2px 8px rgba(0,0,0,.07), 0 0 0 1px rgba(0,0,0,.04);
+    --card-glow: inset 0 1px 0 rgba(255,255,255,1);
+
+    --ok: #16a34a;
+    --ok-bg: rgba(34,197,94,.10);
+    --ok-border: rgba(22,163,74,.30);
+    --ok-text: #14532d;
+
+    --warn: #d97706;
+    --warnBg: rgba(245,158,11,.10);
+    --warnLine: rgba(217,119,6,.30);
+
+    --danger: #dc2626;
+    --dangerBg: rgba(239,68,68,.08);
+    --dangerLine: rgba(220,38,38,.28);
+
+    --modal-bg: linear-gradient(160deg, rgba(255,255,255,.98), rgba(248,249,252,.97));
+    --modal-head-bg: linear-gradient(180deg, rgba(0,0,0,.025), rgba(0,0,0,.01));
+    --backdrop-blur: blur(24px);
+
+    --field-bg: rgba(248,249,252,.90);
+    --field-border: rgba(0,0,0,.08);
+    --input-bg: rgba(255,255,255,.95);
+
+    --msg-user-bg: rgba(34,197,94,.12);
+    --msg-user-border: rgba(22,163,74,.20);
+    --msg-user-text: #14532d;
+    --msg-support-bg: rgba(255,255,255,.95);
+    --msg-support-border: rgba(0,0,0,.08);
+    --msg-support-text: #111827;
+
+    --ctx-bg: rgba(255,255,255,.98);
+    --ctx-border: rgba(0,0,0,.10);
+    --ctx-shadow: 0 12px 40px rgba(0,0,0,.15);
+    --ctx-hover: rgba(0,0,0,.04);
+    --ctx-danger-hover: rgba(239,68,68,.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+    color: var(--text);
+    min-height: 100dvh;
+    background: var(--bg-grad);
+    background-color: var(--bg1);
+    display: flex;
+    justify-content: center;
+    padding:
+      calc(env(safe-area-inset-top) + 16px)
+      16px
+      calc(env(safe-area-inset-bottom) + 16px);
+    transition: background-color .3s ease, color .3s ease;
+  }
+
+  .app { width: min(1400px, 98vw); }
+
+  /* ===== TOPBAR ===== */
+  .topbar {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    padding: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    justify-content: space-between;
+    transition: background .3s, border-color .3s, box-shadow .3s;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+    min-width: 200px;
+  }
+
+  .logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(34,197,94,.30), rgba(34,197,94,.10));
+    border: 1px solid rgba(34,197,94,.38);
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 4px rgba(34,197,94,.06), inset 0 1px 0 rgba(255,255,255,.12);
+  }
+
+  [data-theme="light"] .logo {
+    background: linear-gradient(135deg, rgba(34,197,94,.20), rgba(34,197,94,.08));
+    border-color: rgba(34,197,94,.30);
+    box-shadow: 0 0 0 4px rgba(34,197,94,.04), 0 2px 8px rgba(34,197,94,.12);
+  }
+
+  .logo::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 6px;
+    background: rgba(34,197,94,.28);
+    border: 1px solid rgba(34,197,94,.32);
+  }
+
+  .brand-title {
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity .15s;
+  }
+  .brand-title:active { opacity: .7; }
+
+  .brand h1 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: .1px;
+    color: var(--text);
+  }
+  .brand p {
+    margin: 0;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .1px;
+  }
+
+  /* ===== THEME TOGGLE ===== */
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    color: var(--text);
+    cursor: pointer;
+    transition: all .18s ease;
+    flex-shrink: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .theme-toggle:hover {
+    border-color: var(--panel-border-hover);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+  .theme-toggle:active { transform: translateY(1px); }
+  .theme-toggle svg { width: 16px; height: 16px; }
+  .icon-sun { display: none; }
+  .icon-moon { display: block; }
+  [data-theme="light"] .icon-sun { display: block; }
+  [data-theme="light"] .icon-moon { display: none; }
+
+  /* ===== MENU ===== */
+  .menu {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .menu a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 9px 12px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    transition: transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
+    white-space: nowrap;
+    letter-spacing: .1px;
+    backdrop-filter: var(--backdrop-blur);
+  }
+
+  .menu a:hover {
+    transform: translateY(-1px);
+    border-color: var(--panel-border-hover);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .menu a.active {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok);
+  }
+
+  /* ===== mini balance ===== */
+  .mini-balance {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 110px;
+    transition: all .15s ease;
+  }
+  .mini-balance:hover {
+    border-color: var(--panel-border-hover);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+  .mini-balance:active { transform: translateY(1px); }
+
+  .mini-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mini-label {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+  }
+  .mini-cur {
+    font-size: 10px;
+    color: var(--ok);
+    font-weight: 700;
+    letter-spacing: .3px;
+  }
+  .mini-value {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .1px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--text);
+  }
+
+  /* ===== LIST / EMPTY ===== */
+  .tx-list {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .empty {
+    margin-top: 14px;
+    padding: 20px;
+    border-radius: var(--radius);
+    border: 1px dashed var(--panel-border);
+    background: var(--panel2);
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.5;
+    backdrop-filter: var(--backdrop-blur);
+  }
+
+  /* ===== PANEL ===== */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    overflow: hidden;
+    transition: all .2s ease;
+  }
+
+  .panel:hover {
+    border-color: var(--panel-border-hover);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .panel-head {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: var(--modal-head-bg);
+    gap: 12px;
+  }
+
+  .panel-head .titles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .panel-head .titles h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .1px;
+    color: var(--text);
+  }
+
+  .head-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .edit-actions {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    flex: 0 0 auto;
+    animation: fadeIn .15s ease;
+  }
+  .edit-actions.open { display: flex; }
+
+  /* ===== STATUS ===== */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    width: max-content;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    margin-left: 0;
+    letter-spacing: .1px;
+    transition: all .15s ease;
+  }
+  .status:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+  .status:active { transform: translateY(1px); }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.08);
+    flex-shrink: 0;
+  }
+  [data-theme="light"] .dot { box-shadow: 0 0 0 3px rgba(0,0,0,.06); }
+
+  .status.success {
+    border-color: var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok-text);
+  }
+  .status.success .dot {
+    background: var(--ok);
+    box-shadow: 0 0 0 3px rgba(34,197,94,.18), 0 0 8px rgba(34,197,94,.3);
+  }
+  [data-theme="light"] .status.success .dot { box-shadow: 0 0 0 3px rgba(34,197,94,.15); }
+
+  .status.pending {
+    border-color: var(--warnLine);
+    background: var(--warnBg);
+    color: var(--warn);
+  }
+  .status.pending .dot {
+    background: var(--warn);
+    box-shadow: 0 0 0 3px rgba(245,158,11,.20);
+  }
+
+  .status.error {
+    border-color: var(--dangerLine);
+    background: var(--dangerBg);
+    color: var(--danger);
+  }
+  .status.error .dot {
+    background: var(--danger);
+    box-shadow: 0 0 0 3px rgba(239,68,68,.20);
+  }
+
+  /* ===== PAYBOX ===== */
+  .paybox {
+    margin: 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--panel-border);
+    background: var(--field-bg);
+    overflow: hidden;
+  }
+  .modal-body .paybox { margin: 0; }
+
+  .payrow {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+  }
+  .payrow:first-child { border-top: none; }
+
+  #checkOkBackdrop .payrow {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  #checkOkBackdrop .payk { width: 100%; text-align: left; }
+  #checkOkBackdrop .check-result-text {
+    width: 100%;
+    text-align: left;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+
+  .payk, .payv { font-size: 13px; line-height: 1.2; }
+  .payk {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: .1px;
+  }
+  .payv {
+    color: var(--text);
+    font-weight: 700;
+    text-align: right;
+    letter-spacing: .1px;
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .check-result-text {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+    text-align: right;
+    max-width: 100%;
+  }
+
+  .payv.expired { color: var(--danger); }
+
+  .paybtn {
+    padding: 10px;
+    border-top: 1px solid var(--line);
+    background: transparent;
+  }
+
+  /* editable */
+  .payv.editable {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    border-radius: 6px;
+    padding: 2px 4px;
+    margin: -2px -4px;
+    transition: background .12s, color .12s;
+  }
+  .payv.editable:hover {
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+
+  /* inline editor */
+  .inline-editor {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    max-width: 70vw;
+  }
+  .inline-editor input {
+    width: min(280px, 62vw);
+    background: var(--input-bg);
+    border: 1px solid var(--ok-border);
+    color: var(--text);
+    border-radius: var(--radius-xs);
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .1px;
+    outline: none;
+    text-align: right;
+    box-shadow: 0 0 0 3px rgba(34,197,94,.10);
+    transition: border-color .18s, box-shadow .18s;
+  }
+
+  /* icon buttons */
+  .iconbtn {
+    border: 1px solid var(--panel-border);
+    background: transparent;
+    color: var(--text);
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s ease;
+    padding: 0;
+  }
+  .iconbtn svg { width: 16px; height: 16px; display: block; }
+  .iconbtn:hover {
+    transform: translateY(-1px);
+    background: var(--panel);
+    border-color: var(--panel-border-hover);
+    box-shadow: var(--shadow-sm);
+  }
+  .iconbtn:active { transform: translateY(1px); }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .1px;
+    cursor: pointer;
+    transition: all .18s ease;
+    white-space: nowrap;
+    justify-self: end;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--panel-border-hover);
+    box-shadow: var(--shadow-sm);
+  }
+  .btn:active { transform: translateY(1px); }
+
+  .btn.primary {
+    border-color: var(--ok-border);
+    background: linear-gradient(180deg, rgba(34,197,94,.20), rgba(22,163,74,.12));
+    color: var(--ok-text);
+    box-shadow: 0 8px 24px rgba(34,197,94,.12), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  [data-theme="light"] .btn.primary {
+    background: linear-gradient(180deg, #22c55e, #16a34a);
+    color: #fff;
+    border-color: #16a34a;
+    box-shadow: 0 4px 12px rgba(34,197,94,.30);
+  }
+  .btn.primary:hover {
+    background: linear-gradient(180deg, rgba(34,197,94,.28), rgba(22,163,74,.18));
+    border-color: rgba(34,197,94,.55);
+  }
+  [data-theme="light"] .btn.primary:hover {
+    background: linear-gradient(180deg, #16a34a, #15803d);
+    box-shadow: 0 6px 20px rgba(34,197,94,.40);
+  }
+
+  .btn.secondary {
+    border-color: var(--panel-border);
+    background: var(--panel2);
+    color: var(--text-secondary);
+  }
+
+  .btn.danger {
+    border-color: var(--dangerLine);
+    background: var(--dangerBg);
+    color: var(--danger);
+  }
+  [data-theme="light"] .btn.danger {
+    background: linear-gradient(180deg, #ef4444, #dc2626);
+    color: #fff;
+    border-color: #dc2626;
+    box-shadow: 0 4px 12px rgba(239,68,68,.25);
+  }
+  .btn.danger:hover {
+    background: rgba(239,68,68,.20);
+    border-color: rgba(239,68,68,.50);
+  }
+  [data-theme="light"] .btn.danger:hover {
+    background: linear-gradient(180deg, #dc2626, #b91c1c);
+    box-shadow: 0 6px 20px rgba(239,68,68,.35);
+  }
+
+  .btn.pending {
+    border-color: var(--warnLine);
+    background: var(--warnBg);
+    color: var(--warn);
+    cursor: not-allowed;
+  }
+  .btn.pending:hover { transform: none; box-shadow: none; }
+  .btn[disabled] { cursor: not-allowed; opacity: .9; }
+
+  .paybtn .btn {
+    width: 100%;
+    justify-self: stretch;
+    padding: 13px 16px;
+    border-radius: 16px;
+  }
+
+  /* ===== MODALS ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding:
+      calc(env(safe-area-inset-top) + 16px)
+      12px
+      calc(env(safe-area-inset-bottom) + 16px);
+    z-index: 999;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    backdrop-filter: blur(4px);
+  }
+  [data-theme="light"] .modal-backdrop { background: rgba(0,0,0,.35); }
+  .modal-backdrop.open { display: flex; animation: fadeIn .18s ease; }
+
+  .modal {
+    width: min(860px, 100%);
+    background: var(--modal-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    overflow: hidden;
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px);
+    display: flex;
+    flex-direction: column;
+    animation: slideUp .22s ease;
+  }
+
+  .modal-head {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    background: var(--modal-head-bg);
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .modal-head h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .modal-head .close {
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    color: var(--text);
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s ease;
+    flex-shrink: 0;
+  }
+  .modal-head .close:hover {
+    border-color: var(--dangerLine);
+    background: var(--dangerBg);
+    color: var(--danger);
+  }
+
+  .modal-body {
+    padding: 14px 16px 16px;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 11px 12px;
+    border-radius: 16px;
+    border: 1px solid var(--field-border);
+    background: var(--field-bg);
+    min-height: auto;
+    justify-content: flex-start;
+    transition: border-color .18s, box-shadow .18s;
+    box-shadow: var(--card-glow);
+  }
+  .field:focus-within {
+    border-color: var(--ok-border);
+    box-shadow: 0 0 0 3px rgba(34,197,94,.10), var(--card-glow);
+  }
+
+  .field label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1;
+  }
+
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 2px;
+    border-radius: 12px;
+    border: 1px solid var(--field-border);
+    background: var(--input-bg);
+    color: var(--text);
+    padding: 11px 12px;
+    outline: none;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: .1px;
+    line-height: 1.25;
+    transition: border-color .18s, background .18s, box-shadow .18s;
+    -webkit-appearance: none;
+    appearance: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+  }
+  [data-theme="light"] .field input,
+  [data-theme="light"] .field textarea,
+  [data-theme="light"] .field select {
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.04);
+  }
+
+  .field textarea { min-height: 90px; resize: none; overflow: hidden; }
+
+  .field input:focus,
+  .field textarea:focus,
+  .field select:focus {
+    border-color: var(--ok-border);
+    background: var(--input-bg);
+    box-shadow: 0 0 0 3px rgba(34,197,94,.10), inset 0 1px 0 rgba(255,255,255,.04);
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder { color: var(--muted); opacity: .5; font-weight: 500; }
+
+  .field select option { background: #0a0c0e; color: var(--text); }
+  [data-theme="light"] .field select option { background: #fff; color: #111827; }
+
+  input[type="datetime-local"] { color-scheme: dark; }
+  [data-theme="light"] input[type="datetime-local"] { color-scheme: light; }
+
+  .field input[type="datetime-local"] {
+    width: 100%;
+    display: block;
+    text-align: left;
+    padding-left: 12px;
+    padding-right: 12px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .field input[type="datetime-local"]::-webkit-datetime-edit { text-align: left; }
+  .field input[type="datetime-local"]::-webkit-datetime-edit-fields-wrapper { display: flex; justify-content: flex-start; }
+  .field input[type="datetime-local"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
+
+  .span-2 { grid-column: 1 / -1; }
+
+  .modal-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    position: sticky;
+    bottom: 0;
+    padding-top: 12px;
+    background: linear-gradient(to bottom, transparent, var(--bg1) 40%);
+  }
+  [data-theme="light"] .modal-actions { background: linear-gradient(to bottom, transparent, #f0f2f5 40%); }
+
+  .hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* iOS: no auto-zoom on focus */
+  .inline-editor input,
+  .field input,
+  input[type="datetime-local"],
+  input[type="text"],
+  input[type="number"] { font-size: 16px; }
+
+  /* ===== STATUS POPOVER ===== */
+  .status-pop {
+    position: fixed;
+    z-index: 2000;
+    display: none;
+    min-width: 200px;
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid var(--ctx-border);
+    background: var(--ctx-bg);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    box-shadow: var(--ctx-shadow);
+    animation: fadeIn .15s ease;
+  }
+  .status-pop.open { display: block; }
+
+  .status-pop button {
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .1px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: all .12s ease;
+  }
+  .status-pop button + button { margin-top: 3px; }
+  .status-pop button:hover {
+    background: var(--ctx-hover);
+    border-color: var(--panel-border);
+  }
+
+  .status-pop .s-dot { width: 7px; height: 7px; border-radius: 50%; }
+  .status-pop .s-success .s-dot { background: var(--ok); box-shadow: 0 0 0 3px rgba(34,197,94,.18); }
+  .status-pop .s-pending .s-dot { background: var(--warn); box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
+  .status-pop .s-error .s-dot { background: var(--danger); box-shadow: 0 0 0 3px rgba(239,68,68,.18); }
+
+  /* ===== MODAL FIX ===== */
+  .modal { max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px); }
+
+  /* ===== BALANCE MODAL ===== */
+  #balBackdrop .form-grid { align-items: stretch; }
+  #balBackdrop .modal-actions { justify-content: stretch; }
+  #balBackdrop .modal-actions .btn { width: 100%; padding: 14px 16px; border-radius: 16px; }
+
+  /* ===== CHECK PAYMENT ===== */
+  .upload-box {
+    border: 1px dashed var(--panel-border);
+    background: var(--field-bg);
+    border-radius: var(--radius);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .upload-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .filebtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .1px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: all .15s ease;
+  }
+  .filebtn:hover {
+    transform: translateY(-1px);
+    border-color: var(--panel-border-hover);
+    box-shadow: var(--shadow-sm);
+  }
+  .filebtn:active { transform: translateY(1px); }
+
+  .hidden-file {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .preview {
+    display: none;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--panel-border);
+    background: rgba(0,0,0,.15);
+  }
+  .preview.open { display: block; }
+  .preview img { width: 100%; height: auto; display: block; }
+
+  .small-muted { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+  /* ===== PLATFORMS ===== */
+  .paybox.platforms .payk { color: var(--text); font-weight: 700; }
+  .paybox.platforms .payrow { grid-template-columns: 1fr auto; }
+  #platformsBackdrop .paybox.platforms .status {
+    width: clamp(130px, 44vw, 170px);
+    justify-content: center;
+  }
+
+  /* ===== SUPPORT CHAT — REDESIGNED ===== */
+  .support-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 380px;
+    overflow: auto;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid var(--panel-border);
+    background: var(--field-bg);
+    scroll-behavior: smooth;
+  }
+
+  /* Date separator */
+  .chat-date-sep {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: .4px;
+    padding: 4px 0;
+    margin: 4px 0;
+    position: relative;
+  }
+  .chat-date-sep::before,
+  .chat-date-sep::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: calc(50% - 40px);
+    height: 1px;
+    background: var(--line);
+  }
+  .chat-date-sep::before { left: 0; }
+  .chat-date-sep::after { right: 0; }
+
+  /* Message wrapper */
+  .msg-wrap {
+    display: flex;
+    flex-direction: column;
+    max-width: 82%;
+    animation: msgIn .18s ease;
+  }
+  .msg-wrap.user { align-self: flex-end; align-items: flex-end; }
+  .msg-wrap.support { align-self: flex-start; align-items: flex-start; }
+
+  /* Sender label */
+  .msg-sender {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    padding: 0 4px;
+  }
+  .msg-wrap.user .msg-sender { color: var(--ok); }
+  .msg-wrap.support .msg-sender { color: var(--muted); }
+
+  /* Bubble */
+  .msg {
+    padding: 9px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+    position: relative;
+    transition: box-shadow .15s;
+    border: 1px solid transparent;
+  }
+  .msg:hover { box-shadow: var(--shadow-sm); }
+
+  .msg-wrap.user .msg {
+    background: var(--msg-user-bg);
+    border-color: var(--msg-user-border);
+    color: var(--msg-user-text);
+    border-bottom-right-radius: 4px;
+  }
+  .msg-wrap.support .msg {
+    background: var(--msg-support-bg);
+    border-color: var(--msg-support-border);
+    color: var(--msg-support-text);
+    border-bottom-left-radius: 4px;
+  }
+
+  /* Message footer */
+  .msg-footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    padding: 0 4px;
+  }
+
+  .msg-time {
+    font-size: 11px;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+    font-weight: 500;
+    letter-spacing: .1px;
+    transition: color .12s;
+  }
+  .msg-time:hover { color: var(--text); }
+
+  .msg img {
+    max-width: 100%;
+    border-radius: 12px;
+    display: block;
+    margin-top: 6px;
+  }
+
+  /* ===== CONTEXT MENU ===== */
+  .chat-ctx-menu {
+    position: fixed;
+    z-index: 3000;
+    min-width: 180px;
+    padding: 5px;
+    border-radius: 14px;
+    border: 1px solid var(--ctx-border);
+    background: var(--ctx-bg);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    box-shadow: var(--ctx-shadow);
+    display: none;
+    animation: scaleIn .15s ease;
+  }
+  .chat-ctx-menu.open { display: block; }
+
+  .ctx-btn {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: background .12s;
+  }
+  .ctx-btn:hover { background: var(--ctx-hover); }
+  .ctx-btn.danger { color: var(--danger); }
+  .ctx-btn.danger:hover { background: var(--ctx-danger-hover); }
+  .ctx-btn svg { width: 15px; height: 15px; flex-shrink: 0; opacity: .8; }
+
+  /* Edit mode indicator */
+  .support-send.editing-mode .support-send-input {
+    border-color: var(--ok-border);
+    box-shadow: 0 0 0 3px rgba(34,197,94,.10);
+  }
+
+  .edit-indicator {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--ok-border);
+    background: var(--ok-bg);
+    font-size: 12px;
+    color: var(--ok-text);
+    font-weight: 600;
+  }
+  .edit-indicator.open { display: flex; }
+  .edit-indicator button {
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: var(--ok-text);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    opacity: .7;
+    padding: 0;
+  }
+  .edit-indicator button:hover { opacity: 1; }
+
+  /* Support send */
+  .support-send {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .support-send-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+  }
+
+  .support-send-input {
+    flex: 1;
+    min-height: 44px;
+    max-height: 120px;
+    resize: none;
+    border-radius: 14px;
+    border: 1px solid var(--panel-border);
+    background: var(--input-bg);
+    color: var(--text);
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color .18s, box-shadow .18s;
+    line-height: 1.35;
+    font-family: inherit;
+    overflow: hidden;
+  }
+  .support-send-input:focus {
+    border-color: var(--ok-border);
+    box-shadow: 0 0 0 3px rgba(34,197,94,.10);
+  }
+  .support-send-input::placeholder { color: var(--muted); opacity: .6; }
+
+  .support-send-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .attach-preview {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--panel-border);
+    background: var(--field-bg);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .attach-preview.open { display: flex; }
+  .attach-preview img {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .attach-preview button {
+    margin-left: auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid var(--dangerLine);
+    background: var(--dangerBg);
+    color: var(--danger);
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .12s;
+  }
+  .attach-preview button:hover { background: rgba(239,68,68,.25); }
+
+  /* Support admin list */
+  .support-admin-list {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .support-admin-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid var(--panel-border);
+    background: var(--field-bg);
+    transition: all .15s ease;
+  }
+  .support-admin-item:hover {
+    border-color: var(--panel-border-hover);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .support-admin-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .support-admin-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .support-admin-last {
+    font-size: 12px;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 190px;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes msgIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(.94); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ===== MSG QUICK ACTIONS ===== */
+  .msg-actions {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-top: 4px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+  }
+  .support-chat.edit-mode .msg-wrap:hover .msg-actions { opacity: 1; pointer-events: auto; }
+  .msg-wrap.user .msg-actions { justify-content: flex-end; }
+  .msg-wrap.support .msg-actions { justify-content: flex-start; }
+
+  /* On touch devices: only show when chat is in edit-mode */
+  @media (hover: none) {
+    .msg-wrap .msg-actions { opacity: 0; pointer-events: none; }
+    .support-chat.edit-mode .msg-wrap .msg-actions { opacity: 1; pointer-events: auto; }
+  }
+
+  .msg-action-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s ease;
+    padding: 0;
+    backdrop-filter: var(--backdrop-blur);
+  }
+  .msg-action-btn svg { width: 13px; height: 13px; display: block; }
+  .msg-action-btn:hover {
+    background: var(--panel);
+    border-color: var(--panel-border-hover);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+  .msg-action-btn.danger:hover {
+    border-color: var(--dangerLine);
+    background: var(--dangerBg);
+    color: var(--danger);
+  }
+
+  /* ===== CHAT HEADER DROPDOWN ===== */
+  .chat-head-title {
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 8px;
+    padding: 3px 6px;
+    margin: -3px -6px;
+    transition: background .15s;
+  }
+  .chat-head-title:hover { background: var(--ok-bg); }
+  .chat-head-title svg { width: 13px; height: 13px; color: var(--muted); flex-shrink: 0; transition: transform .2s; }
+  .chat-head-title.open svg { transform: rotate(180deg); }
+
+  .chat-head-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 210px;
+    padding: 5px;
+    border-radius: 14px;
+    border: 1px solid var(--ctx-border);
+    background: var(--ctx-bg);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    box-shadow: var(--ctx-shadow);
+    z-index: 3500;
+    display: none;
+    animation: scaleIn .15s ease;
+  }
+  .chat-head-dropdown.open { display: block; }
+
+  .chat-head-dropdown button {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    transition: background .12s;
+  }
+  .chat-head-dropdown button:hover { background: var(--ctx-hover); }
+  .chat-head-dropdown button.active { background: var(--ok-bg); color: var(--ok-text); }
+  .chat-head-dropdown button svg { width: 15px; height: 15px; opacity: .8; flex-shrink: 0; }
+  .chat-head-dropdown .divider { height: 1px; background: var(--line); margin: 4px 0; }
+  .chat-head-dropdown button.danger { color: var(--danger); }
+  .chat-head-dropdown button.danger:hover { background: var(--ctx-danger-hover); }
+
+  .modal-head { position: relative; }
+
+  /* ===== COLLAPSIBLE MAIN ACTIONS ===== */
+  .services-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .1px;
+    cursor: pointer;
+    transition: all .18s ease;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .services-toggle:hover {
+    border-color: var(--panel-border-hover);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+  .services-toggle:active { transform: translateY(1px); }
+  .services-toggle svg {
+    width: 15px; height: 15px; flex-shrink: 0;
+    transition: transform .3s ease;
+  }
+  .services-toggle.collapsed svg { transform: rotate(-90deg); }
+
+  .main-actions-grid {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    max-height: 300px;
+    overflow: hidden;
+    opacity: 1;
+    transition: max-height .35s ease, opacity .25s ease, gap .3s ease;
+  }
+  .main-actions-grid.collapsed {
+    max-height: 0;
+    opacity: 0;
+    pointer-events: none;
+    gap: 0;
+  }
+
+  /* ===== THEME TOGGLE IN SETTINGS ===== */
+  .theme-switch-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid var(--panel-border);
+    background: var(--field-bg);
+    margin-top: 14px;
+  }
+  .theme-switch-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .theme-switch-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .theme-pill {
+    display: flex;
+    border-radius: 999px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .theme-pill-btn {
+    padding: 7px 13px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .18s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .theme-pill-btn svg { width: 13px; height: 13px; }
+  .theme-pill-btn.active {
+    background: var(--ok-bg);
+    color: var(--ok-text);
+    border-radius: 999px;
+  }
+  [data-theme="light"] .theme-pill-btn.active { color: var(--ok); }
+
+  /* ===== PRESET BUILDER ===== */
+  .preset-section {
+    margin-top: 20px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  .preset-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .preset-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .preset-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--panel-border);
+    background: var(--field-bg);
+    transition: all .15s;
+  }
+  .preset-item:hover { border-color: var(--panel-border-hover); box-shadow: var(--shadow-sm); }
+  .preset-item-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .preset-item-count { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .preset-item-actions { display: flex; gap: 5px; flex-shrink: 0; }
+
+  /* Preset builder modal */
+  .preset-msg-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .preset-msg-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 110px auto;
+    gap: 8px;
+    align-items: start;
+    padding: 9px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--panel-border);
+    background: var(--field-bg);
+  }
+  .preset-msg-role {
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    transition: all .15s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .preset-msg-text {
+    border-radius: 10px;
+    border: 1px solid var(--panel-border);
+    background: var(--input-bg);
+    color: var(--text);
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    outline: none;
+    font-family: inherit;
+    resize: none;
+    min-height: 40px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .preset-msg-text:focus {
+    border-color: var(--ok-border);
+    box-shadow: 0 0 0 3px rgba(34,197,94,.10);
+  }
+  .preset-msg-del {
+    width: 28px; height: 28px;
+    border-radius: 999px;
+    border: 1px solid var(--dangerLine);
+    background: var(--dangerBg);
+    color: var(--danger);
+    cursor: pointer;
+    font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all .12s;
+    margin-top: 4px;
+  }
+  .preset-msg-del:hover { background: rgba(239,68,68,.25); }
+  .preset-msg-delay {
+    border-radius: 10px;
+    border: 1px solid var(--panel-border);
+    background: var(--input-bg);
+    color: var(--text);
+    padding: 8px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    outline: none;
+    min-height: 40px;
+  }
+  .preset-msg-tools {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .preset-file-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-border);
+    background: var(--panel2);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .preset-file-btn svg { width: 14px; height: 14px; }
+  .preset-img-preview {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .preset-img-preview.open { display: flex; }
+  .preset-img-preview img {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--panel-border);
+  }
+  .preset-img-preview span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .preset-img-clear {
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    border: 1px solid var(--dangerLine);
+    background: var(--dangerBg);
+    color: var(--danger);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .platform-manage-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .platform-manage-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--panel-border);
+    background: var(--field-bg);
+  }
+  .platform-manage-row input,
+  .platform-add-row input {
+    min-width: 0;
+    border-radius: 10px;
+    border: 1px solid var(--panel-border);
+    background: var(--input-bg);
+    color: var(--text);
+    padding: 9px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    outline: none;
+  }
+  .platform-manage-actions,
+  .platform-add-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .platform-add-row input { flex: 1; }
+  .req-timer-value {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .req-timer-value svg {
+    width: 15px;
+    height: 15px;
+    color: var(--warn);
+    flex-shrink: 0;
+  }
+
+  /* Preset picker dropdown */
+  .preset-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 260px;
+    overflow: auto;
+    padding: 5px;
+    border-radius: 14px;
+    border: 1px solid var(--ctx-border);
+    background: var(--ctx-bg);
+    backdrop-filter: var(--backdrop-blur);
+    -webkit-backdrop-filter: var(--backdrop-blur);
+    box-shadow: var(--ctx-shadow);
+    position: fixed;
+    z-index: 4000;
+    min-width: 220px;
+    display: none;
+    animation: scaleIn .15s ease;
+  }
+  .preset-picker.open { display: flex; }
+  .preset-picker-item {
+    border: none;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    transition: background .12s;
+  }
+  .preset-picker-item:hover { background: var(--ctx-hover); }
+  .preset-picker-item-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .preset-picker-empty { padding: 12px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 720px) {
+    body { padding: 12px; }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas:
+        "brand topright"
+        "menu menu";
+      gap: 10px;
+      align-items: center;
+    }
+    .brand { grid-area: brand; min-width: 0; }
+    .menu { grid-area: menu; }
+    .topbar-right { grid-area: topright; display: flex; gap: 6px; align-items: center; }
+
+    .menu {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .services-toggle {
+      width: 100%;
+      justify-content: space-between;
+      height: 48px;
+    }
+    .main-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+      /* Override flex layout for mobile grid */
+      flex-wrap: unset;
+      align-items: unset;
+    }
+    .main-actions-grid.collapsed {
+      max-height: 0;
+      opacity: 0;
+      pointer-events: none;
+      margin: 0;
+      gap: 0;
+    }
+    .menu a {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 10px;
+      white-space: normal;
+      line-height: 1.15;
+    }
+
+    .btn { width: 100%; justify-self: stretch; padding: 12px 14px; border-radius: 16px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .preset-msg-row { grid-template-columns: 1fr; }
+    .platform-manage-row,
+    .platform-add-row { grid-template-columns: 1fr; }
+    .platform-manage-actions { width: 100%; }
+    .support-chat { max-height: 300px; }
+    .msg-wrap { max-width: 90%; }
+  }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1 class="brand-title" id="secretOpen">Casino Panel</h1>
+          <p>Управление операциями</p>
+        </div>
+      </div>
+
+      <nav class="menu" aria-label="Меню">
+        <button class="services-toggle" id="servicesToggle" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          Управление сервисами
+        </button>
+        <div class="main-actions-grid" id="mainActionsGrid">
+          <a href="#check" id="menuCheck">Проверить платеж</a>
+          <a href="#withdraw" id="menuWithdraw">Сделать вывод</a>
+          <a href="#platforms" id="menuPlatforms">Платформы</a>
+          <a href="#requisites" id="menuRequisites">Реквизиты</a>
+        </div>
+      </nav>
+
+      <div class="topbar-right" style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
+        <div class="mini-balance" id="balanceOpen" title="Нажми, чтобы изменить баланс" role="button">
+          <div class="mini-top">
+            <span class="mini-label">Баланс</span>
+            <span class="mini-cur" id="balCur">RUB</span>
+          </div>
+          <div class="mini-value"><span id="balValue">0</span></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="empty" id="emptyState">
+      Транзакций пока нет. Нажми <b>«Сделать вывод»</b> и добавь первую транзакцию.
+    </div>
+
+    <div class="tx-list" id="txList"></div>
+  </div>
+
+  <!-- MODAL: add transaction -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Добавить транзакцию</h3>
+        <button class="close" type="button" id="modalClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="txForm">
+          <div class="form-grid">
+            <div class="field span-2">
+              <label>Номер платежа</label>
+              <input id="fPayNo" inputmode="numeric" placeholder="Например: 9292" required />
+            </div>
+            <div class="field">
+              <label>Страна</label>
+              <input id="fCountry" list="dlCountry" placeholder="Россия / Украина" required />
+              <datalist id="dlCountry">
+                <option value="Россия"></option>
+                <option value="Украина"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label>Банк получателя</label>
+              <input id="fBank" list="dlBank" placeholder="Сбербанк / Т Банк / MonoBank" required />
+              <datalist id="dlBank">
+                <option value="Сбербанк"></option>
+                <option value="Т Банк"></option>
+                <option value="MonoBank"></option>
+                <option value="PrivatBank"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label>Казино</label>
+              <input id="fCasino" list="dlCasino" placeholder="Vavada / 1Win" required />
+              <datalist id="dlCasino">
+                <option value="Vavada"></option>
+                <option value="1Win"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label>ИП / ФЛП</label>
+              <input id="fIp" placeholder="Например: ИП: 1234567890" required />
+            </div>
+            <div class="field span-2">
+              <label>КАРТА/СБП ПОЛУЧАТЕЛЯ</label>
+              <input id="fRecipient" placeholder="Номер карты или телефона СБП" required />
+            </div>
+            <div class="field span-2">
+              <label>Дата и время</label>
+              <input id="fDate" type="datetime-local" required />
+            </div>
+            <div class="field">
+              <label>Первая транзакция</label>
+              <input id="fAmount" type="number" placeholder="13000" min="0" step="1" required />
+            </div>
+            <div class="field">
+              <label>Остаток баланса</label>
+              <input id="fRemainder" type="number" placeholder="60575" min="0" step="1" required />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn primary" type="submit">Добавить транзакцию</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECRET MODAL -->
+  <div class="modal-backdrop" id="secretBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
+      <div class="modal-head">
+        <h3 id="secretTitle">Сервисное меню</h3>
+        <button class="close" type="button" id="secretClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="hint">Скрытая функция. Используй аккуратно — действие необратимо.</div>
+
+        <div class="form-grid" style="margin-top:14px;">
+          <div class="field span-2">
+            <label>Название панели</label>
+            <input id="panelTitleInput" placeholder="Casino Panel" />
+          </div>
+        </div>
+
+        <!-- Theme switcher -->
+        <div class="theme-switch-wrap">
+          <div>
+            <div class="theme-switch-label">Тема оформления</div>
+            <div class="theme-switch-sub">Переключение между тёмной и светлой темой</div>
+          </div>
+          <div class="theme-pill">
+            <button class="theme-pill-btn" id="themePillDark" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+              Тёмная
+            </button>
+            <button class="theme-pill-btn" id="themePillLight" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+              Светлая
+            </button>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top:14px;">
+          <div class="field span-2">
+            <label>Результат проверки платежа</label>
+            <select id="checkMode">
+              <option value="success">Успешно</option>
+              <option value="error">Отклонено</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <label>Причина отказа (если отклонено)</label>
+            <textarea id="checkReason" rows="3" placeholder="Например: недостаточно средств"></textarea>
+          </div>
+        </div>
+
+        <!-- Preset Builder -->
+        <div class="preset-section">
+          <div class="preset-section-title">Шаблоны диалогов</div>
+          <div class="preset-list" id="presetList"></div>
+          <button class="btn secondary" type="button" id="btnNewPreset" style="width:100%;justify-self:stretch;padding:11px 14px;border-radius:14px;">
+            + Создать шаблон
+          </button>
+        </div>
+
+        <div class="preset-section">
+          <div class="preset-section-title">Управление платформами</div>
+          <div class="platform-manage-list" id="platformManageList"></div>
+          <div class="platform-add-row">
+            <input id="platformNameInput" placeholder="Название платформы" />
+            <button class="btn secondary" type="button" id="platformAddBtn">Добавить</button>
+          </div>
+        </div>
+
+        <div class="support-admin-list" id="supportAdminList"></div>
+        <div class="modal-actions" style="margin-top:14px;">
+          <button class="btn secondary" type="button" id="secretCancel">Закрыть</button>
+          <button class="btn danger" type="button" id="btnClearAll">Удалить все транзакции</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REQUISITES MODAL: form -->
+  <div class="modal-backdrop" id="reqFormBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reqFormTitle">
+      <div class="modal-head">
+        <h3 id="reqFormTitle">Реквизиты</h3>
+        <button class="close" type="button" id="reqFormClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="reqForm">
+          <div class="form-grid">
+            <div class="field span-2">
+              <label>Способ оплаты</label>
+              <select id="rPayType">
+                <option value="card">По номеру карты</option>
+                <option value="sbp">По номеру телефона (СБП)</option>
+              </select>
+            </div>
+            <div class="field span-2">
+              <label>Номер платежа</label>
+              <input id="rPayNo" inputmode="numeric" placeholder="Например: 123456" required />
+            </div>
+            <div class="field">
+              <label>БАНК ОТПРАВИТЕЛЯ</label>
+              <input id="rSenderBank" placeholder="Например: Сбербанк" required />
+            </div>
+            <div class="field">
+              <label>БАНК ПОЛУЧАТЕЛЯ</label>
+              <input id="rBank" placeholder="Например: Т Банк" required />
+            </div>
+            <div class="field span-2">
+              <label id="rCardLabel">НОМЕР КАРТЫ</label>
+              <input id="rCard" inputmode="numeric" placeholder="0000 0000 0000 0000" required />
+            </div>
+            <div class="field">
+              <label>Сумма пополнения</label>
+              <input id="rAmount" type="number" min="0" step="1" placeholder="13000" required />
+            </div>
+            <div class="field">
+              <label>Время на оплату (минут)</label>
+              <input id="rMinutes" type="number" min="1" step="1" placeholder="10" required />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn primary" type="submit">Добавить</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- REQUISITES MODAL: display + timer -->
+  <div class="modal-backdrop" id="reqShowBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reqShowTitle">
+      <div class="modal-head">
+        <h3 id="reqShowTitle">Реквизиты для привязки карты</h3>
+        <button class="close" type="button" id="reqShowClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="paybox" aria-label="Реквизиты">
+        <div class="payrow"><span class="payk">Номер платежа:</span><span class="payv" id="showPay">—</span></div>
+        <div class="payrow"><span class="payk">БАНК ОТПРАВИТЕЛЯ:</span><span class="payv" id="showSenderBank">—</span></div>
+        <div class="payrow"><span class="payk">БАНК ПОЛУЧАТЕЛЯ:</span><span class="payv" id="showBank">—</span></div>
+        <div class="payrow"><span class="payk" id="showCardLabel">НОМЕР КАРТЫ:</span><span class="payv" id="showCard">—</span></div>
+        <div class="payrow"><span class="payk">Сумма:</span><span class="payv" id="showAmount">—</span></div>
+        <div class="payrow">
+          <span class="payk">Осталось времени на оплату:</span>
+          <span class="payv req-timer-value">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span id="showTimer">00:00</span>
+          </span>
+        </div>
+        <div class="paybtn">
+          <button class="btn primary" type="button" id="reqShowOk">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BALANCE MODAL -->
+  <div class="modal-backdrop" id="balBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="balTitle">
+      <div class="modal-head">
+        <h3 id="balTitle">Баланс и валюта</h3>
+        <button class="close" type="button" id="balClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="balForm">
+          <div class="form-grid">
+            <div class="field">
+              <label>Баланс</label>
+              <input id="balInput" type="number" step="1" min="0" placeholder="Например: 10000" required />
+            </div>
+            <div class="field">
+              <label>Валюта</label>
+              <input id="curInput" list="dlCur" placeholder="RUB" required />
+              <datalist id="dlCur">
+                <option value="RUB"></option>
+                <option value="USD"></option>
+                <option value="EUR"></option>
+                <option value="UAH"></option>
+                <option value="KZT"></option>
+              </datalist>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button class="btn primary" type="submit">Сохранить</button>
+          </div>
+        </form>
+        <div class="hint">Нажми на «Баланс» вверху, чтобы быстро изменить.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECK PAYMENT MODAL -->
+  <div class="modal-backdrop" id="checkBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkTitle">
+      <div class="modal-head">
+        <h3 id="checkTitle">Проверить платеж</h3>
+        <button class="close" type="button" id="checkClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="upload-box">
+          <div class="small-muted">Вставьте скриншот оплаты. После этого нажмите «Проверить».</div>
+          <div class="upload-row">
+            <label class="filebtn" for="checkFile">Выбрать фото</label>
+            <input class="hidden-file" id="checkFile" type="file" accept="image/*" />
+          </div>
+          <div class="preview" id="checkPreview">
+            <img id="checkImg" alt="Скриншот оплаты" />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn primary" type="button" id="checkBtn" disabled>Проверить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECK RESULT MODAL -->
+  <div class="modal-backdrop" id="checkOkBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="checkOkTitle">
+      <div class="modal-head">
+        <h3 id="checkOkTitle">Результат</h3>
+        <button class="close" type="button" id="checkOkClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="paybox">
+          <div class="payrow">
+            <span class="payk">Статус:</span>
+            <span class="payv check-result-text" style="color:var(--ok-text);">Карта успешно привязана</span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn primary" type="button" id="checkOkBtn">Ок</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPORT CHAT MODAL -->
+  <div class="modal-backdrop" id="supportBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 class="chat-head-title" id="chatHeadTitle" role="button" tabindex="0">
+          Чат с техподдержкой
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </h3>
+        <div class="chat-head-dropdown" id="chatHeadDropdown">
+          <button type="button" id="chatDropPreset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+            Выбрать шаблон
+          </button>
+          <button type="button" id="chatDropEdit">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Изменить сообщение
+          </button>
+          <button type="button" id="chatDropRole">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+            Переключиться ТП / Пользователь
+          </button>
+          <div class="divider"></div>
+          <button type="button" id="chatDropClear" class="danger">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+            Удалить чат
+          </button>
+        </div>
+        <button class="close" type="button" id="supportClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="supportChat" class="support-chat"></div>
+
+        <div class="support-send" id="supportSendArea">
+          <div class="edit-indicator" id="supportEditIndicator">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <span id="supportEditLabel">Редактирование сообщения</span>
+            <button type="button" id="supportEditCancel">×</button>
+          </div>
+
+          <div class="attach-preview" id="supportAttachPreview">
+            <img id="supportAttachImg" alt="">
+            <span id="supportAttachName">Фото прикреплено</span>
+            <button type="button" id="supportAttachClear">×</button>
+          </div>
+
+          <div class="support-send-row">
+            <textarea class="support-send-input" id="supportText" placeholder="Напишите сообщение..." rows="1"></textarea>
+            <div class="support-send-actions">
+              <input class="hidden-file" id="supportFile" type="file" accept="image/*" />
+              <label class="iconbtn" for="supportFile" title="Прикрепить фото" style="cursor:pointer;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                </svg>
+              </label>
+              <button class="btn primary" type="button" id="supportSend" style="padding:0 16px;height:44px;border-radius:14px;white-space:nowrap;">
+                Отправить
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPORT ADMIN MODAL -->
+  <div class="modal-backdrop" id="supportAdminBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="supportAdminTitle">Ответ техподдержки</h3>
+        <button class="close" type="button" id="supportAdminClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="supportAdminChat" class="support-chat"></div>
+
+        <div class="support-send" id="supportAdminSendArea">
+          <div class="edit-indicator" id="supportAdminEditIndicator">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <span id="supportAdminEditLabel">Редактирование сообщения</span>
+            <button type="button" id="supportAdminEditCancel">×</button>
+          </div>
+
+          <div class="attach-preview" id="supportAdminAttachPreview">
+            <img id="supportAdminAttachImg" alt="">
+            <span id="supportAdminAttachName">Фото прикреплено</span>
+            <button type="button" id="supportAdminAttachClear">×</button>
+          </div>
+
+          <div class="support-send-row">
+            <textarea class="support-send-input" id="supportAdminText" placeholder="Ответ от техподдержки..." rows="1"></textarea>
+            <div class="support-send-actions">
+              <input class="hidden-file" id="supportAdminFile" type="file" accept="image/*" />
+              <label class="iconbtn" for="supportAdminFile" title="Прикрепить фото" style="cursor:pointer;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                </svg>
+              </label>
+              <button class="btn danger" type="button" id="supportAdminSend" style="padding:0 16px;height:44px;border-radius:14px;white-space:nowrap;">
+                Ответить
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLATFORMS MODAL -->
+  <div class="modal-backdrop" id="platformsBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="platformsTitle">
+      <div class="modal-head">
+        <h3 id="platformsTitle">Подключенные платформы</h3>
+        <button class="close" type="button" id="platformsClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="paybox platforms" id="platformsList" aria-label="Список платформ"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Context menu for chat messages -->
+  <div class="chat-ctx-menu" id="chatCtxMenu">
+    <button class="ctx-btn" id="ctxCopy" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </svg>
+      Скопировать текст
+    </button>
+    <button class="ctx-btn" id="ctxEdit" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+      Изменить
+    </button>
+    <button class="ctx-btn danger" id="ctxDelete" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+        <path d="M10 11v6M14 11v6"/>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+      </svg>
+      Удалить сообщение
+    </button>
+  </div>
+
+  <!-- PRESET BUILDER MODAL -->
+  <div class="modal-backdrop" id="presetBuilderBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="presetBuilderTitle">
+      <div class="modal-head">
+        <h3 id="presetBuilderTitle">Конструктор шаблона</h3>
+        <button class="close" type="button" id="presetBuilderClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-grid" style="margin-bottom:12px;">
+          <div class="field span-2">
+            <label>Название шаблона</label>
+            <input id="presetNameInput" placeholder="Например: Стандартное приветствие" required />
+          </div>
+        </div>
+        <div class="preset-section-title">Сообщения</div>
+        <div class="preset-msg-list" id="presetMsgList"></div>
+        <button class="btn secondary" type="button" id="btnAddPresetMsg" style="width:100%;justify-self:stretch;padding:10px 14px;border-radius:13px;margin-bottom:12px;">
+          + Добавить сообщение
+        </button>
+        <div class="modal-actions">
+          <button class="btn secondary" type="button" id="presetBuilderCancel">Отмена</button>
+          <button class="btn primary" type="button" id="presetBuilderSave">Сохранить шаблон</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRESET PICKER (floating) -->
+  <div class="preset-picker" id="presetPicker"></div>
+
+  <script>
+    // ===== THEME =====
+    const htmlEl = document.documentElement;
+    const themeColorMeta = document.getElementById("themeColorMeta");
+    const themePillDark = document.getElementById("themePillDark");
+    const themePillLight = document.getElementById("themePillLight");
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute("data-theme", theme);
+      themeColorMeta.content = theme === "light" ? "#F5F7F9" : "#050607";
+      if (themePillDark) themePillDark.classList.toggle("active", theme === "dark");
+      if (themePillLight) themePillLight.classList.toggle("active", theme === "light");
+      try { localStorage.setItem("app_theme_v1", theme); } catch {}
+    }
+
+    (function initTheme() {
+      try {
+        const saved = localStorage.getItem("app_theme_v1");
+        applyTheme(saved === "light" ? "light" : "dark");
+      } catch {
+        applyTheme("dark");
+      }
+    })();
+
+    if (themePillDark) themePillDark.addEventListener("click", () => applyTheme("dark"));
+    if (themePillLight) themePillLight.addEventListener("click", () => applyTheme("light"));
+
+    // ===== UTILITIES =====
+    function escHtml(str) {
+      return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    // ===== STATUS POP =====
+    const STATUS_LABEL = {
+      success: "Успешно",
+      pending: "В обработке",
+      error: "Ошибка",
+    };
+
+    let statusActiveTxId = null;
+    let statusAnchorEl = null;
+
+    const statusPop = document.createElement("div");
+    statusPop.className = "status-pop";
+    statusPop.innerHTML = `
+      <button type="button" class="s-success" data-status="success">
+        <span class="s-dot" aria-hidden="true"></span> Успешно
+      </button>
+      <button type="button" class="s-pending" data-status="pending">
+        <span class="s-dot" aria-hidden="true"></span> В обработке
+      </button>
+      <button type="button" class="s-error" data-status="error">
+        <span class="s-dot" aria-hidden="true"></span> Ошибка
+      </button>
+    `;
+    document.body.appendChild(statusPop);
+
+    function closeStatusPop() {
+      statusPop.classList.remove("open");
+      statusActiveTxId = null;
+      statusAnchorEl = null;
+    }
+
+    function openStatusPop(anchorEl, txId) {
+      statusAnchorEl = anchorEl;
+      statusActiveTxId = txId;
+      statusPop.classList.add("open");
+      const r = anchorEl.getBoundingClientRect();
+      const gap = 8;
+      let left = r.right - statusPop.offsetWidth;
+      left = Math.max(12, Math.min(left, window.innerWidth - statusPop.offsetWidth - 12));
+      let top = r.bottom + gap;
+      const popH = statusPop.offsetHeight;
+      if (top + popH > window.innerHeight - 12) top = Math.max(12, r.top - gap - popH);
+      statusPop.style.left = `${left}px`;
+      statusPop.style.top = `${top}px`;
+    }
+
+    // ===== DOM REFS =====
+    const txList = document.getElementById("txList");
+    const emptyState = document.getElementById("emptyState");
+    const menuCheck = document.getElementById("menuCheck");
+    const menuWithdraw = document.getElementById("menuWithdraw");
+    const menuPlatforms = document.getElementById("menuPlatforms");
+    const menuRequisites = document.getElementById("menuRequisites");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
+    const form = document.getElementById("txForm");
+    const fCountry = document.getElementById("fCountry");
+    const fPayNo = document.getElementById("fPayNo");
+    const fBank = document.getElementById("fBank");
+    const fCasino = document.getElementById("fCasino");
+    const fIp = document.getElementById("fIp");
+    const fRecipient = document.getElementById("fRecipient");
+    const fDate = document.getElementById("fDate");
+    const fAmount = document.getElementById("fAmount");
+    const fRemainder = document.getElementById("fRemainder");
+    const secretOpen = document.getElementById("secretOpen");
+    const secretBackdrop = document.getElementById("secretBackdrop");
+    const secretClose = document.getElementById("secretClose");
+    const secretCancel = document.getElementById("secretCancel");
+    const btnClearAll = document.getElementById("btnClearAll");
+    const panelTitleInput = document.getElementById("panelTitleInput");
+    const PANEL_TITLE_KEY = "panel_title_v1";
+    const CHECK_KEY = "check_settings_v1";
+    const checkMode = document.getElementById("checkMode");
+    const checkReason = document.getElementById("checkReason");
+
+    function autoResizeTextarea(el) {
+      if (!el) return;
+      el.style.height = "auto";
+      el.style.height = el.scrollHeight + "px";
+    }
+
+    checkReason.addEventListener("input", () => autoResizeTextarea(checkReason));
+
+    function loadCheckSettings() {
+      try {
+        const raw = localStorage.getItem(CHECK_KEY);
+        if (!raw) return { mode: "success", reason: "" };
+        return JSON.parse(raw);
+      } catch {
+        return { mode: "success", reason: "" };
+      }
+    }
+
+    function saveCheckSettings(v) { localStorage.setItem(CHECK_KEY, JSON.stringify(v)); }
+    let checkSettings = loadCheckSettings();
+
+    function loadPanelTitle() {
+      try {
+        const saved = localStorage.getItem(PANEL_TITLE_KEY);
+        return (saved && saved.trim()) || "Casino Panel";
+      } catch {
+        return "Casino Panel";
+      }
+    }
+    function savePanelTitle(title) {
+      try { localStorage.setItem(PANEL_TITLE_KEY, title); } catch {}
+    }
+    function applyPanelTitle(title) {
+      const next = (title || "").trim() || "Casino Panel";
+      secretOpen.textContent = next;
+      if (panelTitleInput) panelTitleInput.value = next;
+    }
+    applyPanelTitle(loadPanelTitle());
+
+    // requisites
+    const reqFormBackdrop = document.getElementById("reqFormBackdrop");
+    const reqFormClose = document.getElementById("reqFormClose");
+    const reqForm = document.getElementById("reqForm");
+    const rPayType = document.getElementById("rPayType");
+    const rSenderBank = document.getElementById("rSenderBank");
+    const rBank = document.getElementById("rBank");
+    const rCard = document.getElementById("rCard");
+    const rCardLabel = document.getElementById("rCardLabel");
+    const rAmount = document.getElementById("rAmount");
+    const rMinutes = document.getElementById("rMinutes");
+    const rPayNo = document.getElementById("rPayNo");
+    const reqShowBackdrop = document.getElementById("reqShowBackdrop");
+    const reqShowTitle = document.getElementById("reqShowTitle");
+    const reqShowClose = document.getElementById("reqShowClose");
+    const reqShowOk = document.getElementById("reqShowOk");
+    const showPay = document.getElementById("showPay");
+    const showSenderBank = document.getElementById("showSenderBank");
+    const showBank = document.getElementById("showBank");
+    const showCardLabel = document.getElementById("showCardLabel");
+    const showCard = document.getElementById("showCard");
+    const showAmount = document.getElementById("showAmount");
+    const showTimer = document.getElementById("showTimer");
+
+    // balance
+    const BAL_KEY = "admin_balance_v1";
+    const balanceOpen = document.getElementById("balanceOpen");
+    const balValue = document.getElementById("balValue");
+    const balCur = document.getElementById("balCur");
+    const balBackdrop = document.getElementById("balBackdrop");
+    const balClose = document.getElementById("balClose");
+    const balForm = document.getElementById("balForm");
+    const balInput = document.getElementById("balInput");
+    const curInput = document.getElementById("curInput");
+
+    // check payment
+    const checkBackdrop = document.getElementById("checkBackdrop");
+    const checkClose = document.getElementById("checkClose");
+    const checkFile = document.getElementById("checkFile");
+    const checkPreview = document.getElementById("checkPreview");
+    const checkImg = document.getElementById("checkImg");
+    const checkBtn = document.getElementById("checkBtn");
+    const checkOkBackdrop = document.getElementById("checkOkBackdrop");
+    const checkOkClose = document.getElementById("checkOkClose");
+    const checkOkBtn = document.getElementById("checkOkBtn");
+
+    // ===== SUPPORT CHAT =====
+    const SUPPORT_KEY = "support_chats_v1";
+    const supportBackdrop = document.getElementById("supportBackdrop");
+    const supportClose = document.getElementById("supportClose");
+    const supportChat = document.getElementById("supportChat");
+    const supportText = document.getElementById("supportText");
+    const supportSend = document.getElementById("supportSend");
+    const supportFile = document.getElementById("supportFile");
+    const supportAttachPreview = document.getElementById("supportAttachPreview");
+    const supportAttachImg = document.getElementById("supportAttachImg");
+    const supportAttachName = document.getElementById("supportAttachName");
+    const supportAttachClear = document.getElementById("supportAttachClear");
+    const supportEditIndicator = document.getElementById("supportEditIndicator");
+    const supportEditLabel = document.getElementById("supportEditLabel");
+    const supportEditCancel = document.getElementById("supportEditCancel");
+
+    let activeSupportTxId = null;
+
+    const supportAdminList = document.getElementById("supportAdminList");
+    const supportAdminBackdrop = document.getElementById("supportAdminBackdrop");
+    const supportAdminClose = document.getElementById("supportAdminClose");
+    const supportAdminChat = document.getElementById("supportAdminChat");
+    const supportAdminText = document.getElementById("supportAdminText");
+    const supportAdminSend = document.getElementById("supportAdminSend");
+    const supportAdminFile = document.getElementById("supportAdminFile");
+    const supportAdminAttachPreview = document.getElementById("supportAdminAttachPreview");
+    const supportAdminAttachImg = document.getElementById("supportAdminAttachImg");
+    const supportAdminAttachName = document.getElementById("supportAdminAttachName");
+    const supportAdminAttachClear = document.getElementById("supportAdminAttachClear");
+    const supportAdminTitle = document.getElementById("supportAdminTitle");
+    const supportAdminEditIndicator = document.getElementById("supportAdminEditIndicator");
+    const supportAdminEditLabel = document.getElementById("supportAdminEditLabel");
+    const supportAdminEditCancel = document.getElementById("supportAdminEditCancel");
+
+    let activeAdminSupportTxId = null;
+
+    // === Context menu state ===
+    const chatCtxMenu = document.getElementById("chatCtxMenu");
+    const ctxCopy = document.getElementById("ctxCopy");
+    const ctxEdit = document.getElementById("ctxEdit");
+    const ctxDelete = document.getElementById("ctxDelete");
+    let ctxState = null; // { txId, index, chatBox, textareaEl, indicatorEl, labelEl }
+
+    // Edit message state
+    let editingState = null; // { txId, index, chatBox, textareaEl, indicatorEl, labelEl }
+
+    function closeChatCtxMenu() {
+      chatCtxMenu.classList.remove("open");
+      ctxState = null;
+    }
+
+    function openChatCtxMenu(x, y, txId, index, chatBox, textareaEl, indicatorEl, labelEl) {
+      ctxState = { txId, index, chatBox, textareaEl, indicatorEl, labelEl };
+      chatCtxMenu.classList.add("open");
+
+      // Position
+      const menuW = chatCtxMenu.offsetWidth || 190;
+      const menuH = chatCtxMenu.offsetHeight || 90;
+      let left = Math.min(x, window.innerWidth - menuW - 12);
+      let top = Math.min(y, window.innerHeight - menuH - 12);
+      left = Math.max(12, left);
+      top = Math.max(12, top);
+      chatCtxMenu.style.left = `${left}px`;
+      chatCtxMenu.style.top = `${top}px`;
+    }
+
+    function copyTextToClipboard(text) {
+      const value = String(text || "");
+      if (navigator.clipboard?.writeText) return navigator.clipboard.writeText(value).catch(() => {});
+      const ta = document.createElement("textarea");
+      ta.value = value;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); } catch {}
+      ta.remove();
+      return Promise.resolve();
+    }
+
+    ctxCopy.addEventListener("click", () => {
+      if (!ctxState) return;
+      const { txId, index } = ctxState;
+      const chats = loadSupportChats();
+      const msg = chats[txId]?.[index];
+      closeChatCtxMenu();
+      copyTextToClipboard(msg?.text || "");
+    });
+
+    ctxEdit.addEventListener("click", () => {
+      if (!ctxState) return;
+      const { txId, index, chatBox, textareaEl, indicatorEl, labelEl } = ctxState;
+      closeChatCtxMenu();
+      startChatEdit(txId, index, chatBox, textareaEl, indicatorEl, labelEl);
+    });
+
+    ctxDelete.addEventListener("click", () => {
+      if (!ctxState) return;
+      const { txId, index } = ctxState;
+      closeChatCtxMenu();
+      deleteChatMessage(txId, index);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!chatCtxMenu.classList.contains("open")) return;
+      if (e.target.closest(".chat-ctx-menu")) return;
+      closeChatCtxMenu();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && chatCtxMenu.classList.contains("open")) closeChatCtxMenu();
+    });
+
+    function startChatEdit(txId, index, chatBox, textareaEl, indicatorEl, labelEl) {
+      const chats = loadSupportChats();
+      const msg = chats[txId]?.[index];
+      if (!msg) return;
+
+      editingState = { txId, index, chatBox, textareaEl, indicatorEl, labelEl };
+      textareaEl.value = msg.text || "";
+      autoResizeTextarea(textareaEl);
+      if (indicatorEl) indicatorEl.classList.add("open");
+      if (labelEl) labelEl.textContent = "Редактирование сообщения";
+      textareaEl.focus();
+    }
+
+    function cancelChatEdit(textareaEl, indicatorEl) {
+      editingState = null;
+      if (textareaEl) { textareaEl.value = ""; autoResizeTextarea(textareaEl); }
+      if (indicatorEl) indicatorEl.classList.remove("open");
+    }
+
+    function commitChatEdit(textareaEl, indicatorEl) {
+      if (!editingState) return false;
+      const { txId, index } = editingState;
+      const newText = (textareaEl.value || "").trim();
+
+      const chats = loadSupportChats();
+      if (!chats[txId]?.[index]) { cancelChatEdit(textareaEl, indicatorEl); return false; }
+
+      chats[txId][index].text = newText;
+      saveSupportChats(chats);
+
+      const wasUser = activeSupportTxId === txId;
+      const wasAdmin = activeAdminSupportTxId === txId;
+
+      cancelChatEdit(textareaEl, indicatorEl);
+
+      if (wasUser) renderSupportChat();
+      if (wasAdmin) renderSupportAdminChat();
+      renderSupportAdminList();
+      return true;
+    }
+
+    function deleteChatMessage(txId, index) {
+      const chats = loadSupportChats();
+      if (!Array.isArray(chats[txId])) return;
+      chats[txId].splice(index, 1);
+      if (chats[txId].length === 0) delete chats[txId];
+      saveSupportChats(chats);
+      if (activeSupportTxId === txId) renderSupportChat();
+      if (activeAdminSupportTxId === txId) renderSupportAdminChat();
+      renderSupportAdminList();
+    }
+
+    // Edit cancel buttons
+    supportEditCancel.addEventListener("click", () => cancelChatEdit(supportText, supportEditIndicator));
+    supportAdminEditCancel.addEventListener("click", () => cancelChatEdit(supportAdminText, supportAdminEditIndicator));
+
+    function addMessageContextMenu(msgWrapEl, txId, index, chatBox, textareaEl, indicatorEl, labelEl) {
+      let longPressTimer = null;
+      const LONG_PRESS_MS = 500;
+
+      function showCtx(x, y) {
+        openChatCtxMenu(x, y, txId, index, chatBox, textareaEl, indicatorEl, labelEl);
+      }
+
+      // Desktop right-click
+      msgWrapEl.addEventListener("contextmenu", (e) => {
+        e.preventDefault();
+        showCtx(e.clientX, e.clientY);
+      });
+
+      msgWrapEl.addEventListener("click", (e) => {
+        if (!chatEditMode) return;
+        if (e.target.closest(".msg-actions") || e.target.closest(".msg-time")) return;
+        e.preventDefault();
+        showCtx(e.clientX, e.clientY);
+      });
+
+      // Mobile long-press
+      msgWrapEl.addEventListener("touchstart", (e) => {
+        if (e.touches.length !== 1) return;
+        const touch = e.touches[0];
+        longPressTimer = setTimeout(() => {
+          showCtx(touch.clientX, touch.clientY);
+        }, LONG_PRESS_MS);
+      }, { passive: true });
+
+      msgWrapEl.addEventListener("touchend", () => {
+        clearTimeout(longPressTimer);
+      });
+
+      msgWrapEl.addEventListener("touchmove", () => {
+        clearTimeout(longPressTimer);
+      });
+    }
+
+    function loadSupportChats() {
+      try { return JSON.parse(localStorage.getItem(SUPPORT_KEY)) || {}; }
+      catch { return {}; }
+    }
+
+    function saveSupportChats(chats) {
+      localStorage.setItem(SUPPORT_KEY, JSON.stringify(chats));
+    }
+
+    function chatTimeNow() {
+      const d = new Date();
+      return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+
+    function chatTimeFromDate(d) {
+      return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderMessagesTo_legacy(box, messages, txId, textareaEl, indicatorEl, labelEl) {
+      // Replaced by renderMessagesTo defined later
+    }
+
+    function editMessageTime(txId, index) {
+      const chats = loadSupportChats();
+      const msg = chats[txId]?.[index];
+      if (!msg) return;
+      const next = prompt("Изменить время:", msg.time || "00:00");
+      if (!next) return;
+      msg.time = next.trim();
+      saveSupportChats(chats);
+      if (activeSupportTxId === txId) renderSupportChat();
+      if (activeAdminSupportTxId === txId) renderSupportAdminChat();
+      renderSupportAdminList();
+    }
+
+    function renderSupportChat() {
+      const chats = loadSupportChats();
+      const messages = chats[activeSupportTxId] || [];
+      renderMessagesTo(supportChat, messages, activeSupportTxId, supportText, supportEditIndicator, supportEditLabel);
+    }
+
+    function openSupportChat(txId) {
+      activeSupportTxId = txId;
+      supportSenderRole = "user";
+      updateSupportSenderRoleUi();
+      setChatEditMode(false);
+      renderSupportChat();
+      supportText.value = "";
+      cancelChatEdit(supportText, supportEditIndicator);
+      clearAttachPreview(supportFile, supportAttachPreview, supportAttachImg);
+      supportBackdrop.classList.add("open");
+      supportBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeSupportChat() {
+      supportBackdrop.classList.remove("open");
+      supportBackdrop.setAttribute("aria-hidden", "true");
+      activeSupportTxId = null;
+      cancelChatEdit(supportText, supportEditIndicator);
+      setChatEditMode(false);
+    }
+
+    function getTxById(txId) { return txData.find(t => t.txId === txId); }
+
+    function renderSupportAdminList() {
+      if (!supportAdminList) return;
+      const chats = loadSupportChats();
+      const ids = Object.keys(chats).filter(id => Array.isArray(chats[id]) && chats[id].length > 0);
+      supportAdminList.innerHTML = "";
+      if (ids.length === 0) {
+        supportAdminList.innerHTML = `<div class="hint">Активных чатов с техподдержкой пока нет.</div>`;
+        return;
+      }
+      ids.forEach(txId => {
+        const tx = getTxById(txId);
+        const messages = chats[txId] || [];
+        const last = messages[messages.length - 1];
+        const item = document.createElement("div");
+        item.className = "support-admin-item";
+        item.innerHTML = `
+          <div class="support-admin-info">
+            <div class="support-admin-title">Операция №${tx?.payNo || txId}</div>
+            <div class="support-admin-last">${last?.text || "Новое обращение"}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex:0 0 auto;">
+            <button class="btn danger" type="button" data-admin-support="${txId}">Ответить</button>
+            <button class="btn secondary" type="button" data-admin-delete="${txId}" title="Удалить чат">✕</button>
+          </div>
+        `;
+        supportAdminList.appendChild(item);
+      });
+    }
+
+    function renderSupportAdminChat() {
+      const chats = loadSupportChats();
+      const messages = chats[activeAdminSupportTxId] || [];
+      renderMessagesTo(supportAdminChat, messages, activeAdminSupportTxId, supportAdminText, supportAdminEditIndicator, supportAdminEditLabel);
+    }
+
+    function openSupportAdmin(txId) {
+      activeAdminSupportTxId = txId;
+      const tx = getTxById(txId);
+      supportAdminTitle.textContent = `Ответ техподдержки — операция №${tx?.payNo || txId}`;
+      renderSupportAdminChat();
+      supportAdminText.value = "";
+      cancelChatEdit(supportAdminText, supportAdminEditIndicator);
+      clearAttachPreview(supportAdminFile, supportAdminAttachPreview, supportAdminAttachImg);
+      supportAdminBackdrop.classList.add("open");
+      supportAdminBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeSupportAdmin() {
+      supportAdminBackdrop.classList.remove("open");
+      supportAdminBackdrop.setAttribute("aria-hidden", "true");
+      activeAdminSupportTxId = null;
+      cancelChatEdit(supportAdminText, supportAdminEditIndicator);
+    }
+
+    // ===== PLATFORMS =====
+    const PLAT_KEY = "admin_platforms_v1";
+    const platformsBackdrop = document.getElementById("platformsBackdrop");
+    const platformsClose = document.getElementById("platformsClose");
+    const platformsList = document.getElementById("platformsList");
+    const platformManageList = document.getElementById("platformManageList");
+    const platformNameInput = document.getElementById("platformNameInput");
+    const platformAddBtn = document.getElementById("platformAddBtn");
+    const dlCasino = document.getElementById("dlCasino");
+
+    const DEFAULT_PLATFORMS = ["1Win", "1xBet", "Vavada", "Stake", "1xSlots", "Vulkan Vegas", "Starda"];
+
+    function loadPlatforms() {
+      try {
+        const raw = localStorage.getItem(PLAT_KEY);
+        if (raw) {
+          const v = JSON.parse(raw);
+          if (Array.isArray(v)) return Object.fromEntries(v.map(name => [String(name), "success"]));
+          if (v && typeof v === "object") return v;
+        }
+      } catch {}
+      const def = {};
+      DEFAULT_PLATFORMS.forEach(n => def[n] = "success");
+      return def;
+    }
+
+    function savePlatforms(st) { try { localStorage.setItem(PLAT_KEY, JSON.stringify(st)); } catch {} }
+    let platState = loadPlatforms();
+    function getPlatformNames() { return Object.keys(platState); }
+
+    let platActiveName = null;
+    let platAnchorEl = null;
+
+    const platPop = document.createElement("div");
+    platPop.className = "status-pop";
+    platPop.innerHTML = `
+      <button type="button" class="s-success" data-pst="success"><span class="s-dot" aria-hidden="true"></span> Подключено</button>
+      <button type="button" class="s-error" data-pst="error"><span class="s-dot" aria-hidden="true"></span> Ошибка</button>
+    `;
+    document.body.appendChild(platPop);
+
+    function closePlatPop() { platPop.classList.remove("open"); platActiveName = null; platAnchorEl = null; }
+
+    function openPlatPop(anchorEl, name) {
+      platAnchorEl = anchorEl; platActiveName = name;
+      platPop.classList.add("open");
+      const r = anchorEl.getBoundingClientRect(); const gap = 8;
+      let left = r.right - platPop.offsetWidth;
+      left = Math.max(12, Math.min(left, window.innerWidth - platPop.offsetWidth - 12));
+      let top = r.bottom + gap;
+      const popH = platPop.offsetHeight;
+      if (top + popH > window.innerHeight - 12) top = Math.max(12, r.top - gap - popH);
+      platPop.style.left = `${left}px`;
+      platPop.style.top = `${top}px`;
+    }
+
+    function renderPlatforms() {
+      platformsList.innerHTML = "";
+      getPlatformNames().forEach((name) => {
+        const st = platState[name] || "success";
+        const label = st === "success" ? "Подключено" : "Ошибка";
+        const row = document.createElement("div");
+        row.className = "payrow";
+        row.innerHTML = `
+          <span class="payk">${name}</span>
+          <span class="status ${st}" data-plat="${name}" role="button">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="st-text">${label}</span>
+          </span>`;
+        platformsList.appendChild(row);
+      });
+    }
+
+    function renderPlatformDatalist() {
+      if (!dlCasino) return;
+      dlCasino.innerHTML = getPlatformNames().map(name => `<option value="${escHtml(name)}"></option>`).join("");
+    }
+
+    function renderPlatformManager() {
+      if (!platformManageList) return;
+      platformManageList.innerHTML = "";
+      const names = getPlatformNames();
+      if (!names.length) {
+        platformManageList.innerHTML = '<div class="hint">Платформ пока нет. Добавьте первую.</div>';
+        renderPlatformDatalist();
+        return;
+      }
+      names.forEach((name) => {
+        const row = document.createElement("div");
+        row.className = "platform-manage-row";
+        row.innerHTML = `
+          <input value="${escHtml(name)}" data-platform-name="${escHtml(name)}" aria-label="Название платформы" />
+          <div class="platform-manage-actions">
+            <button class="btn secondary" type="button" data-platform-rename="${escHtml(name)}" style="padding:8px 10px;border-radius:10px;font-size:12px;">Сохранить</button>
+            <button class="btn danger" type="button" data-platform-delete="${escHtml(name)}" style="padding:8px 10px;border-radius:10px;font-size:12px;">Удалить</button>
+          </div>
+        `;
+        platformManageList.appendChild(row);
+      });
+      renderPlatformDatalist();
+    }
+
+    function addPlatform(name) {
+      const next = String(name || "").trim();
+      if (!next) return;
+      if (!Object.prototype.hasOwnProperty.call(platState, next)) platState[next] = "success";
+      savePlatforms(platState);
+      renderPlatforms();
+      renderPlatformManager();
+    }
+
+    function renamePlatform(oldName, newName) {
+      const next = String(newName || "").trim();
+      if (!oldName || !next || oldName === next) return;
+      const status = platState[oldName] || "success";
+      delete platState[oldName];
+      platState[next] = status;
+      savePlatforms(platState);
+      renderPlatforms();
+      renderPlatformManager();
+    }
+
+    function deletePlatform(name) {
+      if (!name) return;
+      delete platState[name];
+      savePlatforms(platState);
+      renderPlatforms();
+      renderPlatformManager();
+    }
+
+    function openPlatforms() {
+      renderPlatforms();
+      platformsBackdrop.classList.add("open");
+      platformsBackdrop.setAttribute("aria-hidden", "false");
+    }
+    function closePlatforms() {
+      platformsBackdrop.classList.remove("open");
+      platformsBackdrop.setAttribute("aria-hidden", "true");
+      closePlatPop();
+    }
+    function setPlatformStatus(name, st) { platState[name] = st; savePlatforms(platState); renderPlatforms(); }
+
+    let checkObjectUrl = null;
+
+    function openCheck() {
+      checkBtn.disabled = true;
+      checkPreview.classList.remove("open");
+      checkImg.removeAttribute("src");
+      if (checkObjectUrl) { URL.revokeObjectURL(checkObjectUrl); checkObjectUrl = null; }
+      checkFile.value = "";
+      checkBackdrop.classList.add("open");
+      checkBackdrop.setAttribute("aria-hidden", "false");
+    }
+    function closeCheck() { checkBackdrop.classList.remove("open"); checkBackdrop.setAttribute("aria-hidden", "true"); }
+    function openCheckOk() { checkOkBackdrop.classList.add("open"); checkOkBackdrop.setAttribute("aria-hidden", "false"); }
+    function closeCheckOk() { checkOkBackdrop.classList.remove("open"); checkOkBackdrop.setAttribute("aria-hidden", "true"); }
+
+    function loadBal() {
+      try {
+        const raw = localStorage.getItem(BAL_KEY);
+        if (!raw) return { amount: 0, cur: "RUB" };
+        const v = JSON.parse(raw);
+        return { amount: Number(v.amount) || 0, cur: (v.cur || "RUB").toUpperCase() };
+      } catch { return { amount: 0, cur: "RUB" }; }
+    }
+    function saveBal(v) { try { localStorage.setItem(BAL_KEY, JSON.stringify(v)); } catch {} }
+    let balState = loadBal();
+
+    function formatNum(n) {
+      const s = String(n ?? "");
+      return s.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    }
+    function pad2(n) { return String(n).padStart(2, "0"); }
+
+    function renderBal() {
+      balValue.textContent = formatNum(balState.amount);
+      balCur.textContent = balState.cur;
+    }
+
+    function openBalModal() {
+      balInput.value = String(balState.amount ?? 0);
+      curInput.value = balState.cur;
+      balBackdrop.classList.add("open");
+      balBackdrop.setAttribute("aria-hidden", "false");
+      setTimeout(() => balInput.focus(), 0);
+    }
+    function closeBalModal() { balBackdrop.classList.remove("open"); balBackdrop.setAttribute("aria-hidden", "true"); }
+
+    renderBal();
+
+    let reqTimerInterval = null;
+    let reqEndsAtMs = null;
+
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const txIdUpTo5 = () => String(randInt(1, 99999));
+
+    function dtLocalToRu(dtLocal) {
+      const d = new Date(dtLocal);
+      if (Number.isNaN(d.getTime())) return dtLocal;
+      return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+
+    function currentRuDateTime() {
+      const d = new Date();
+      return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}.${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+
+    function ruToDtLocal(ru) {
+      const s = String(ru || "").trim();
+      const m = s.match(/^(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}):(\d{2})$/);
+      if (!m) return "";
+      const [, dd, mm, yyyy, hh, mi] = m;
+      return `${yyyy}-${mm}-${dd}T${hh}:${mi}`;
+    }
+
+    // ===== INLINE EDIT =====
+    const NUMBER_FIELDS = new Set(["amount", "remainder"]);
+    const EDIT_FIELDS = new Set(["payNo", "country", "bank", "casino", "ip", "recipient", "dateTime", "amount", "remainder"]);
+    let activeEditor = null;
+
+    function renderValueText(field, tx) {
+      if (field === "amount") return formatNum(tx.amount);
+      if (field === "remainder") return formatNum(tx.remainder);
+      return (tx[field] ?? "—") || "—";
+    }
+    function rawValue(field, tx) {
+      if (NUMBER_FIELDS.has(field)) return String(tx[field] ?? 0);
+      return String(tx[field] ?? "");
+    }
+    function setActions(panelEl, on) {
+      const actions = panelEl?.querySelector(".edit-actions");
+      if (!actions) return;
+      actions.classList.toggle("open", !!on);
+    }
+    function closeActiveEditor() {
+      if (!activeEditor) return;
+      const { wrapEl, restoreSpan, panelEl } = activeEditor;
+      if (wrapEl && restoreSpan && wrapEl.parentNode) wrapEl.replaceWith(restoreSpan);
+      if (panelEl) setActions(panelEl, false);
+      activeEditor = null;
+    }
+    function makeEditableSpan(txId, field, text) {
+      const sp = document.createElement("span");
+      sp.className = "payv editable";
+      sp.dataset.txid = txId;
+      sp.dataset.field = field;
+      sp.textContent = text;
+      sp.title = "Нажми, чтобы изменить";
+      return sp;
+    }
+    function focusEnd(inp) {
+      const v = inp.value ?? "";
+      const len = String(v).length;
+      setTimeout(() => {
+        try { inp.focus({ preventScroll: true }); } catch { inp.focus(); }
+        try { inp.setSelectionRange(len, len); } catch {}
+      }, 0);
+    }
+    function openDatePicker(inp) {
+      setTimeout(() => {
+        try { inp.focus({ preventScroll: true }); } catch { inp.focus(); }
+        try { inp.showPicker?.(); } catch {}
+      }, 0);
+    }
+    function commitActive() {
+      if (!activeEditor) return;
+      const { inputEl: inp, txId, field, wrapEl: wrap, panelEl } = activeEditor;
+      const idx = txData.findIndex(t => t.txId === txId);
+      if (idx === -1) { closeActiveEditor(); return; }
+      let val = inp.value;
+      if (field === "dateTime") {
+        if (!val) return;
+        txData[idx][field] = dtLocalToRu(val);
+      } else if (NUMBER_FIELDS.has(field)) {
+        const num = Number(String(val).replace(/\s+/g, ""));
+        if (Number.isNaN(num) || num < 0) return;
+        txData[idx][field] = num;
+      } else {
+        val = String(val ?? "").trim();
+        txData[idx][field] = val;
+      }
+      saveTx(txData);
+      const newSpan = makeEditableSpan(txId, field, renderValueText(field, txData[idx]));
+      wrap.replaceWith(newSpan);
+      setActions(panelEl, false);
+      activeEditor = null;
+    }
+    function startInlineEdit(spanEl) {
+      const txId = spanEl.dataset.txid;
+      const field = spanEl.dataset.field;
+      if (!txId || !field || !EDIT_FIELDS.has(field)) return;
+      closeActiveEditor();
+      const tx = txData.find(t => t.txId === txId);
+      if (!tx) return;
+      const wrap = document.createElement("div");
+      wrap.className = "inline-editor";
+      const inp = document.createElement("input");
+      if (field === "dateTime") {
+        inp.type = "datetime-local";
+        inp.step = "60";
+        inp.value = ruToDtLocal(tx.dateTime) || "";
+      } else {
+        inp.value = rawValue(field, tx);
+        inp.type = "text";
+        if (NUMBER_FIELDS.has(field)) inp.inputMode = "numeric";
+        inp.autocomplete = "off";
+      }
+      wrap.appendChild(inp);
+      const restoreSpan = spanEl;
+      spanEl.replaceWith(wrap);
+      const panelEl = wrap.closest(".panel");
+      if (panelEl) setActions(panelEl, true);
+      activeEditor = { wrapEl: wrap, restoreSpan, inputEl: inp, panelEl, txId, field };
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); commitActive(); }
+        if (e.key === "Escape") { e.preventDefault(); closeActiveEditor(); }
+      });
+      if (field === "dateTime") {
+        openDatePicker(inp);
+        inp.addEventListener("click", () => { try { inp.showPicker?.(); } catch {} });
+      } else {
+        focusEnd(inp);
+      }
+    }
+
+    function createPanel(tx) {
+      const panel = document.createElement("section");
+      panel.className = "panel";
+      const st = tx.status || "success";
+      panel.innerHTML = `
+        <div class="panel-head">
+          <div class="titles">
+            <h2>Операция №${tx.payNo || "—"}</h2>
+          </div>
+          <div class="head-right">
+            <div class="edit-actions" aria-label="Подтверждение правки">
+              <button class="iconbtn" type="button" data-act="cancel" title="Отмена">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M6 6L18 18"/><path d="M18 6L6 18"/>
+                </svg>
+              </button>
+              <button class="iconbtn" type="button" data-act="save" title="Сохранить">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6L9 17l-5-5"/>
+                </svg>
+              </button>
+            </div>
+            <div class="status ${st}" data-txid="${tx.txId}" role="button" aria-label="Изменить статус">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="st-text">${STATUS_LABEL[st] || "Успешно"}</span>
+            </div>
+          </div>
+        </div>
+        <div class="paybox" aria-label="Данные платежа">
+          <div class="payrow">
+            <span class="payk">Номер платежа:</span>
+            <span class="payv editable" data-txid="${tx.txId}" data-field="payNo">${tx.payNo || "—"}</span>
+          </div>
+          <div class="payrow">
+            <span class="payk">Страна:</span>
+            <span class="payv editable" data-txid="${tx.txId}" data-field="country">${tx.country || "—"}</span>
+          </div>
+          <div class="payrow">
+            <span class="payk">Банк получателя:</span>
+            <span class="payv editable" data-txid="${tx.txId}" data-field="bank">${tx.bank}</span>
+          </div>
+          <div class="payrow">
+            <span class="payk">Казино:</span>
+            <span class="payv editable" data-txid="${tx.txId}" data-field="casino">${tx.casino}</span>
+          </div>
+          <div class="payrow">
+            <span class="payk">ИП/ФЛП:</span>
+            <span class="payv editable" data-txid="${tx.txId}" data-field="ip">${tx.ip}</span>
+          </div>
+          <div class="payrow">
+            <span class="payk">КАРТА/СБП ПОЛУЧАТЕЛЯ:</span>
+            <span class="payv editable" data-txid="${tx.txId}" data-field="recipient">${tx.recipient || "—"}</span>
+          </div>
+          <div class="payrow">
+            <span class="payk">Дата и время:</span>
+            <span class="payv editable" data-txid="${tx.txId}" data-field="dateTime">${tx.dateTime}</span>
+          </div>
+          <div class="payrow">
+            <span class="payk">Первая транзакция:</span>
+            <span class="payv editable" data-txid="${tx.txId}" data-field="amount">${formatNum(tx.amount)}</span>
+          </div>
+          <div class="payrow">
+            <span class="payk">Остаток баланса:</span>
+            <span class="payv editable" data-txid="${tx.txId}" data-field="remainder">${formatNum(tx.remainder)}</span>
+          </div>
+          <div class="paybtn">
+            ${st === "error"
+              ? `<button class="btn danger support-btn" type="button" data-support-tx="${tx.txId}">Связь с техподдержкой</button>`
+              : st === "pending"
+              ? `<button class="btn pending" type="button" disabled>Транзакция в обработке</button>`
+              : `<button class="btn primary" type="button" data-next-part="${tx.txId}">Отправить следующую транзакцию</button>`
+            }
+          </div>
+        </div>
+      `;
+      return panel;
+    }
+
+    function setEmptyState() {
+      emptyState.style.display = txList.children.length > 0 ? "none" : "block";
+    }
+
+    txList.addEventListener("click", (e) => {
+      const nextBtn = e.target.closest("[data-next-part]");
+      if (nextBtn) {
+        e.preventDefault();
+        const txId = nextBtn.dataset.nextPart;
+        const tx = txData.find(t => t.txId === txId);
+        if (!tx) return;
+        const amount = Number(tx.amount || 0);
+        const remainder = Number(tx.remainder || 0);
+        if (Number.isNaN(amount) || amount <= 0) return;
+        tx.remainder = Math.max(0, remainder - amount);
+        balState.amount = Math.max(0, Number(balState.amount || 0) - amount);
+        saveBal(balState);
+        renderBal();
+        saveTx(txData);
+        renderTxList();
+        return;
+      }
+      const supportBtn = e.target.closest("[data-support-tx]");
+      if (supportBtn) {
+        e.preventDefault();
+        openSupportChat(supportBtn.dataset.supportTx);
+        return;
+      }
+      const actBtn = e.target.closest(".edit-actions [data-act]");
+      if (actBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        const act = actBtn.dataset.act;
+        if (act === "save") commitActive();
+        if (act === "cancel") closeActiveEditor();
+        return;
+      }
+      const st = e.target.closest(".status");
+      if (st) {
+        const txId = st.dataset.txid;
+        if (txId) {
+          if (statusPop.classList.contains("open") && statusAnchorEl === st) closeStatusPop();
+          else openStatusPop(st, txId);
+        }
+        return;
+      }
+      const val = e.target.closest(".payv.editable");
+      if (val) { startInlineEdit(val); return; }
+    });
+
+    function openAddModal() {
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+      const now = new Date();
+      fDate.value = `${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}T${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      setTimeout(() => fPayNo.focus(), 0);
+    }
+    function closeAddModal() {
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+      form.reset();
+    }
+    function openSecretOld() {
+      checkSettings = loadCheckSettings();
+      checkMode.value = checkSettings.mode;
+      checkReason.value = checkSettings.reason || "";
+      applyPanelTitle(loadPanelTitle());
+      autoResizeTextarea(checkReason);
+      renderSupportAdminList();
+      renderPlatformManager();
+      secretBackdrop.classList.add("open");
+      secretBackdrop.setAttribute("aria-hidden", "false");
+    }
+    function closeSecret() {
+      secretBackdrop.classList.remove("open");
+      secretBackdrop.setAttribute("aria-hidden", "true");
+    }
+    function setTxStatus(txId, status) {
+      const idx = txData.findIndex(t => t.txId === txId);
+      if (idx === -1) return;
+      txData[idx].status = status;
+      txData[idx].dateTime = currentRuDateTime();
+      saveTx(txData);
+      renderTxList();
+    }
+    function openReqForm() {
+      updateReqTypeFields();
+      reqFormBackdrop.classList.add("open");
+      reqFormBackdrop.setAttribute("aria-hidden", "false");
+      setTimeout(() => rPayNo.focus(), 0);
+    }
+    function closeReqForm() {
+      reqFormBackdrop.classList.remove("open");
+      reqFormBackdrop.setAttribute("aria-hidden", "true");
+      reqForm.reset();
+    }
+    function stopReqTimer() {
+      if (reqTimerInterval) { clearInterval(reqTimerInterval); reqTimerInterval = null; }
+      reqEndsAtMs = null;
+    }
+    function closeReqShow() {
+      reqShowBackdrop.classList.remove("open");
+      reqShowBackdrop.setAttribute("aria-hidden", "true");
+      stopReqTimer();
+    }
+    function msToMMSS(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      return `${pad2(Math.floor(totalSec / 60))}:${pad2(totalSec % 60)}`;
+    }
+    function tickReqTimer() {
+      if (!reqEndsAtMs) return;
+      const left = reqEndsAtMs - Date.now();
+      if (left <= 0) { showTimer.textContent = "00:00"; showTimer.classList.add("expired"); stopReqTimer(); return; }
+      showTimer.textContent = msToMMSS(left);
+    }
+    function getReqCardLabel(type) {
+      return type === "sbp" ? "НОМЕР ТЕЛЕФОНА (СБП)" : "НОМЕР КАРТЫ";
+    }
+
+    function updateReqTypeFields() {
+      const label = getReqCardLabel(rPayType?.value);
+      if (rCardLabel) rCardLabel.textContent = label;
+      if (rCard) {
+        rCard.placeholder = rPayType?.value === "sbp" ? "+7 900 000-00-00" : "0000 0000 0000 0000";
+        rCard.inputMode = rPayType?.value === "sbp" ? "tel" : "numeric";
+      }
+    }
+
+    function openReqShow({ payNo, type, senderBank, bank, card, amount, minutes }) {
+      stopReqTimer();
+      reqShowTitle.textContent = type === "sbp" ? "Реквизиты для оплаты по СБП" : "Реквизиты для оплаты по карте";
+      showPay.textContent = payNo || "—";
+      showSenderBank.textContent = senderBank || "—";
+      showBank.textContent = bank || "—";
+      showCardLabel.textContent = `${getReqCardLabel(type)}:`;
+      showCard.textContent = card;
+      showAmount.textContent = formatNum(amount);
+      showTimer.classList.remove("expired");
+      reqEndsAtMs = Date.now() + (Number(minutes) * 60 * 1000);
+      tickReqTimer();
+      reqTimerInterval = setInterval(tickReqTimer, 250);
+      reqShowBackdrop.classList.add("open");
+      reqShowBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    // ===== LocalStorage =====
+    const STORAGE_KEY = "tx_list_v1";
+    function loadTx() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const arr = JSON.parse(raw);
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+    function saveTx(list) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch {} }
+    function renderTxList() {
+      txList.innerHTML = "";
+      txData.forEach(tx => txList.appendChild(createPanel(tx)));
+      setEmptyState();
+    }
+    let txData = loadTx();
+    renderTxList();
+
+    // ===== EVENTS =====
+    balanceOpen.addEventListener("click", openBalModal);
+    balClose.addEventListener("click", closeBalModal);
+    balBackdrop.addEventListener("click", (e) => { if (e.target === balBackdrop) closeBalModal(); });
+    balForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const amount = Number(balInput.value);
+      const cur = String(curInput.value || "RUB").trim().toUpperCase();
+      if (Number.isNaN(amount) || amount < 0) return;
+      if (!cur) return;
+      balState = { amount, cur };
+      saveBal(balState);
+      renderBal();
+      closeBalModal();
+    });
+
+    function showAttachPreview(fileInput, preview, img, nameEl) {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      if (img.dataset.url) { try { URL.revokeObjectURL(img.dataset.url); } catch {} }
+      const url = URL.createObjectURL(file);
+      img.dataset.url = url;
+      img.src = url;
+      nameEl.textContent = file.name || "Фото прикреплено";
+      preview.classList.add("open");
+    }
+    function clearAttachPreview(fileInput, preview, img) {
+      fileInput.value = "";
+      if (img.dataset.url) { try { URL.revokeObjectURL(img.dataset.url); } catch {} delete img.dataset.url; }
+      img.removeAttribute("src");
+      preview.classList.remove("open");
+    }
+
+    // Auto-resize support textareas
+    [supportText, supportAdminText].forEach(ta => {
+      ta.addEventListener("input", () => autoResizeTextarea(ta));
+    });
+
+    supportFile.addEventListener("change", () => showAttachPreview(supportFile, supportAttachPreview, supportAttachImg, supportAttachName));
+    supportAttachClear.addEventListener("click", () => clearAttachPreview(supportFile, supportAttachPreview, supportAttachImg));
+    supportAdminFile.addEventListener("change", () => showAttachPreview(supportAdminFile, supportAdminAttachPreview, supportAdminAttachImg, supportAdminAttachName));
+    supportAdminAttachClear.addEventListener("click", () => clearAttachPreview(supportAdminFile, supportAdminAttachPreview, supportAdminAttachImg));
+
+    supportSend.addEventListener("click", async () => {
+      // If in edit mode, commit edit instead
+      if (editingState && editingState.textareaEl === supportText) {
+        commitChatEdit(supportText, supportEditIndicator);
+        return;
+      }
+
+      const text = supportText.value.trim();
+      const file = supportFile.files && supportFile.files[0];
+      if ((!text && !file) || !activeSupportTxId) return;
+
+      const img = await fileToBase64(file);
+      const chats = loadSupportChats();
+      if (!chats[activeSupportTxId]) chats[activeSupportTxId] = [];
+      chats[activeSupportTxId].push({ from: supportSenderRole, text, img, time: chatTimeNow() });
+      saveSupportChats(chats);
+      supportText.value = "";
+      autoResizeTextarea(supportText);
+      clearAttachPreview(supportFile, supportAttachPreview, supportAttachImg);
+      renderSupportChat();
+      renderSupportAdminList();
+    });
+
+    supportText.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        supportSend.click();
+      }
+    });
+
+    supportAdminText.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        supportAdminSend.click();
+      }
+    });
+
+    supportClose.addEventListener("click", closeSupportChat);
+    supportBackdrop.addEventListener("click", (e) => { if (e.target === supportBackdrop) closeSupportChat(); });
+
+    supportAdminList.addEventListener("click", (e) => {
+      const openBtn = e.target.closest("[data-admin-support]");
+      if (openBtn) { openSupportAdmin(openBtn.dataset.adminSupport); return; }
+      const delBtn = e.target.closest("[data-admin-delete]");
+      if (delBtn) {
+        const txId = delBtn.dataset.adminDelete;
+        const ok = confirm("Удалить чат с техподдержкой?");
+        if (!ok) return;
+        const chats = loadSupportChats();
+        delete chats[txId];
+        saveSupportChats(chats);
+        renderSupportAdminList();
+        if (activeAdminSupportTxId === txId) closeSupportAdmin();
+        if (activeSupportTxId === txId) renderSupportChat();
+      }
+    });
+
+    supportAdminSend.addEventListener("click", async () => {
+      // If in edit mode, commit edit instead
+      if (editingState && editingState.textareaEl === supportAdminText) {
+        commitChatEdit(supportAdminText, supportAdminEditIndicator);
+        return;
+      }
+
+      const text = supportAdminText.value.trim();
+      const file = supportAdminFile.files && supportAdminFile.files[0];
+      if ((!text && !file) || !activeAdminSupportTxId) return;
+
+      const img = await fileToBase64(file);
+      const chats = loadSupportChats();
+      if (!chats[activeAdminSupportTxId]) chats[activeAdminSupportTxId] = [];
+      chats[activeAdminSupportTxId].push({ from: "support", text, img, time: chatTimeNow() });
+      saveSupportChats(chats);
+      supportAdminText.value = "";
+      autoResizeTextarea(supportAdminText);
+      clearAttachPreview(supportAdminFile, supportAdminAttachPreview, supportAdminAttachImg);
+      renderSupportAdminChat();
+      renderSupportAdminList();
+      if (activeSupportTxId === activeAdminSupportTxId) renderSupportChat();
+    });
+
+    supportAdminClose.addEventListener("click", closeSupportAdmin);
+    supportAdminBackdrop.addEventListener("click", (e) => { if (e.target === supportAdminBackdrop) closeSupportAdmin(); });
+
+    menuPlatforms.addEventListener("click", (e) => { e.preventDefault(); openPlatforms(); });
+    platformsClose.addEventListener("click", closePlatforms);
+    platformsBackdrop.addEventListener("click", (e) => { if (e.target === platformsBackdrop) closePlatforms(); });
+
+    platformsList.addEventListener("click", (e) => {
+      const st = e.target.closest(".status[data-plat]");
+      if (!st) return;
+      const name = st.dataset.plat;
+      if (!name) return;
+      if (platPop.classList.contains("open") && platAnchorEl === st) closePlatPop();
+      else openPlatPop(st, name);
+    });
+
+    platformAddBtn.addEventListener("click", () => {
+      addPlatform(platformNameInput.value);
+      platformNameInput.value = "";
+      platformNameInput.focus();
+    });
+    platformNameInput.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault();
+      platformAddBtn.click();
+    });
+    platformManageList.addEventListener("click", (e) => {
+      const renameBtn = e.target.closest("[data-platform-rename]");
+      if (renameBtn) {
+        const oldName = renameBtn.dataset.platformRename;
+        const input = platformManageList.querySelector(`input[data-platform-name="${CSS.escape(oldName)}"]`);
+        renamePlatform(oldName, input?.value);
+        return;
+      }
+      const delBtn = e.target.closest("[data-platform-delete]");
+      if (delBtn) {
+        deletePlatform(delBtn.dataset.platformDelete);
+      }
+    });
+    renderPlatformDatalist();
+
+    platPop.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-pst]");
+      if (!btn) return;
+      if (!platActiveName) return;
+      setPlatformStatus(platActiveName, btn.dataset.pst);
+      closePlatPop();
+    });
+
+    menuCheck.addEventListener("click", (e) => { e.preventDefault(); openCheck(); });
+    checkClose.addEventListener("click", closeCheck);
+    checkBackdrop.addEventListener("click", (e) => { if (e.target === checkBackdrop) closeCheck(); });
+    checkOkClose.addEventListener("click", closeCheckOk);
+    checkOkBtn.addEventListener("click", closeCheckOk);
+    checkOkBackdrop.addEventListener("click", (e) => { if (e.target === checkOkBackdrop) closeCheckOk(); });
+
+    checkFile.addEventListener("change", () => {
+      const f = checkFile.files && checkFile.files[0];
+      if (!f) return;
+      const show = (src) => { checkImg.src = src; checkPreview.classList.add("open"); checkBtn.disabled = false; };
+      try {
+        if (checkObjectUrl) URL.revokeObjectURL(checkObjectUrl);
+        checkObjectUrl = URL.createObjectURL(f);
+        show(checkObjectUrl);
+      } catch {
+        const r = new FileReader();
+        r.onload = () => show(String(r.result || ""));
+        r.readAsDataURL(f);
+      }
+    });
+
+    checkBtn.addEventListener("click", () => {
+      if (checkBtn.disabled) return;
+      const old = checkBtn.textContent;
+      checkBtn.disabled = true;
+      checkBtn.textContent = "Проверяем...";
+      setTimeout(() => {
+        checkSettings = loadCheckSettings();
+        const ok = checkSettings.mode === "success";
+        const text = ok ? "Карта успешно привязана" : (checkSettings.reason || "Ошибка проверки");
+        document.querySelector("#checkOkBackdrop .payv").textContent = text;
+        document.querySelector("#checkOkBackdrop .payv").style.color = ok ? "var(--ok-text)" : "var(--danger)";
+        checkBtn.textContent = old;
+        closeCheck();
+        openCheckOk();
+      }, 650);
+    });
+
+    menuWithdraw.addEventListener("click", (e) => { e.preventDefault(); openAddModal(); });
+    menuRequisites.addEventListener("click", (e) => { e.preventDefault(); openReqForm(); });
+
+    modalClose.addEventListener("click", closeAddModal);
+    modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeAddModal(); });
+
+    secretOpen.addEventListener("click", (e) => { e.preventDefault(); openSecret(); });
+
+    function saveSecretSettings() {
+      const mode = checkMode.value;
+      const reason = (checkReason.value || "").trim();
+      saveCheckSettings({ mode, reason });
+      const panelTitle = (panelTitleInput?.value || "").trim() || "Casino Panel";
+      savePanelTitle(panelTitle);
+      applyPanelTitle(panelTitle);
+    }
+
+    secretCancel.addEventListener("click", () => { saveSecretSettings(); closeSecret(); });
+    secretClose.addEventListener("click", () => { saveSecretSettings(); closeSecret(); });
+    panelTitleInput.addEventListener("input", () => {
+      const next = (panelTitleInput.value || "").trim() || "Casino Panel";
+      secretOpen.textContent = next;
+      savePanelTitle(next);
+    });
+
+    btnClearAll.addEventListener("click", () => {
+      const ok = confirm("Удалить все транзакции? Это действие нельзя отменить.");
+      if (!ok) return;
+      txData = []; saveTx(txData);
+      txList.innerHTML = ""; setEmptyState();
+      closeSecret();
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const payNo = (fPayNo.value || "").trim();
+      const tx = {
+        txId: txIdUpTo5(),
+        payNo,
+        country: (fCountry.value || "").trim(),
+        bank: (fBank.value || "").trim(),
+        casino: (fCasino.value || "").trim(),
+        ip: (fIp.value || "").trim(),
+        recipient: (fRecipient.value || "").trim(),
+        dateTime: dtLocalToRu(fDate.value),
+        amount: Number(fAmount.value),
+        remainder: Number(fRemainder.value),
+        status: "success",
+      };
+      if (!tx.payNo || !tx.country || !tx.bank || !tx.casino || !tx.ip || !tx.recipient || !fDate.value) return;
+      if (Number.isNaN(tx.amount) || Number.isNaN(tx.remainder)) return;
+      txData.unshift(tx);
+      saveTx(txData);
+      txList.prepend(createPanel(tx));
+      setEmptyState();
+      closeAddModal();
+    });
+
+    reqForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const type = rPayType.value;
+      const payNo = (rPayNo.value || "").trim();
+      const senderBank = (rSenderBank.value || "").trim();
+      const bank = (rBank.value || "").trim();
+      const card = (rCard.value || "").trim();
+      const amount = Number(rAmount.value);
+      const minutes = Number(rMinutes.value);
+      if (!payNo) return;
+      if (!senderBank || !bank || !card) return;
+      if (Number.isNaN(amount) || amount < 0) return;
+      if (Number.isNaN(minutes) || minutes < 1) return;
+      closeReqForm();
+      openReqShow({ payNo, type, senderBank, bank, card, amount, minutes });
+    });
+
+    reqFormClose.addEventListener("click", closeReqForm);
+    rPayType.addEventListener("change", updateReqTypeFields);
+    updateReqTypeFields();
+    reqFormBackdrop.addEventListener("click", (e) => { if (e.target === reqFormBackdrop) closeReqForm(); });
+    reqShowClose.addEventListener("click", closeReqShow);
+    reqShowOk.addEventListener("click", closeReqShow);
+    reqShowBackdrop.addEventListener("click", (e) => { if (e.target === reqShowBackdrop) closeReqShow(); });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      closeActiveEditor();
+      if (balBackdrop.classList.contains("open")) closeBalModal();
+      if (modalBackdrop.classList.contains("open")) closeAddModal();
+      if (secretBackdrop.classList.contains("open")) closeSecret();
+      if (reqFormBackdrop.classList.contains("open")) closeReqForm();
+      if (reqShowBackdrop.classList.contains("open")) closeReqShow();
+      if (checkBackdrop.classList.contains("open")) closeCheck();
+      if (checkOkBackdrop.classList.contains("open")) closeCheckOk();
+      if (platformsBackdrop.classList.contains("open")) closePlatforms();
+      if (supportBackdrop.classList.contains("open")) closeSupportChat();
+      if (supportAdminBackdrop.classList.contains("open")) closeSupportAdmin();
+      closeChatHeadDropdown();
+      closePresetPicker();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!activeEditor) return;
+      if (e.target.closest(".inline-editor")) return;
+      if (e.target.closest(".edit-actions")) return;
+      if (e.target.closest(".payv.editable")) return;
+      closeActiveEditor();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!platPop.classList.contains("open")) return;
+      if (e.target.closest(".status-pop")) return;
+      if (e.target.closest(".status[data-plat]")) return;
+      closePlatPop();
+    });
+
+    statusPop.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-status]");
+      if (!btn) return;
+      const st = btn.dataset.status;
+      if (!statusActiveTxId) return;
+      setTxStatus(statusActiveTxId, st);
+      closeStatusPop();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!statusPop.classList.contains("open")) return;
+      if (e.target.closest(".status-pop")) return;
+      if (e.target.closest(".status")) return;
+      closeStatusPop();
+    });
+
+    window.addEventListener("scroll", () => {
+      if (statusPop.classList.contains("open")) closeStatusPop();
+      if (platPop.classList.contains("open")) closePlatPop();
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      if (statusPop.classList.contains("open")) closeStatusPop();
+      if (platPop.classList.contains("open")) closePlatPop();
+    });
+
+    // ===== COLLAPSIBLE SERVICES MENU =====
+    const servicesToggle = document.getElementById("servicesToggle");
+    const mainActionsGrid = document.getElementById("mainActionsGrid");
+
+    (function initServicesMenu() {
+      try {
+        const collapsed = localStorage.getItem("services_menu_collapsed") === "true";
+        if (collapsed) {
+          mainActionsGrid.classList.add("collapsed");
+          servicesToggle.classList.add("collapsed");
+        }
+      } catch {}
+    })();
+
+    servicesToggle.addEventListener("click", () => {
+      const isCollapsed = mainActionsGrid.classList.toggle("collapsed");
+      servicesToggle.classList.toggle("collapsed", isCollapsed);
+      try { localStorage.setItem("services_menu_collapsed", String(isCollapsed)); } catch {}
+    });
+
+    // ===== CHAT HEAD DROPDOWN =====
+    const chatHeadTitle = document.getElementById("chatHeadTitle");
+    const chatHeadDropdown = document.getElementById("chatHeadDropdown");
+    const chatDropPreset = document.getElementById("chatDropPreset");
+    const chatDropEdit = document.getElementById("chatDropEdit");
+    const chatDropRole = document.getElementById("chatDropRole");
+    const chatDropClear = document.getElementById("chatDropClear");
+    const presetPicker = document.getElementById("presetPicker");
+
+    // Edit mode state for chat
+    let chatEditMode = false;
+    let supportSenderRole = "user";
+
+    function setChatEditMode(on) {
+      chatEditMode = on;
+      const chatEl = document.getElementById("supportChat");
+      if (chatEl) chatEl.classList.toggle("edit-mode", on);
+      if (chatDropEdit) chatDropEdit.classList.toggle("active", on);
+    }
+
+    function updateSupportSenderRoleUi() {
+      const isSupport = supportSenderRole === "support";
+      supportSend.classList.toggle("danger", isSupport);
+      supportSend.textContent = isSupport ? "Ответить от ТП" : "Отправить";
+      supportText.placeholder = isSupport ? "Ответ от техподдержки..." : "Напишите сообщение...";
+      if (chatDropRole) chatDropRole.lastChild.textContent = isSupport ? " Переключиться на Пользователя" : " Переключиться на ТП";
+    }
+
+    function closeChatHeadDropdown() {
+      chatHeadDropdown.classList.remove("open");
+      chatHeadTitle.classList.remove("open");
+    }
+
+    chatHeadTitle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = chatHeadDropdown.classList.toggle("open");
+      chatHeadTitle.classList.toggle("open", isOpen);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!chatHeadDropdown.classList.contains("open")) return;
+      if (e.target.closest(".chat-head-dropdown") || e.target.closest(".chat-head-title")) return;
+      closeChatHeadDropdown();
+    });
+
+    chatDropClear.addEventListener("click", () => {
+      if (!activeSupportTxId) return;
+      if (!confirm("Вы уверены, что хотите удалить этот чат?")) return;
+      const chats = loadSupportChats();
+      delete chats[activeSupportTxId];
+      saveSupportChats(chats);
+      renderSupportChat();
+      renderSupportAdminList();
+      closeChatHeadDropdown();
+    });
+
+    chatDropPreset.addEventListener("click", () => {
+      closeChatHeadDropdown();
+      openPresetPicker(chatHeadTitle);
+    });
+
+    chatDropEdit.addEventListener("click", () => {
+      setChatEditMode(!chatEditMode);
+      closeChatHeadDropdown();
+    });
+
+    chatDropRole.addEventListener("click", () => {
+      supportSenderRole = supportSenderRole === "user" ? "support" : "user";
+      updateSupportSenderRoleUi();
+      closeChatHeadDropdown();
+    });
+
+    // ===== PRESET SYSTEM =====
+    const PRESET_KEY = "chat_presets_v1";
+
+    function loadPresets() {
+      try {
+        const raw = localStorage.getItem(PRESET_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch {}
+      return [];
+    }
+
+    function savePresets(presets) {
+      try { localStorage.setItem(PRESET_KEY, JSON.stringify(presets)); } catch {}
+    }
+
+    // Preset Picker
+    function openPresetPicker(anchor) {
+      const presets = loadPresets();
+      presetPicker.innerHTML = "";
+      if (presets.length === 0) {
+        presetPicker.innerHTML = '<div class="preset-picker-empty">Нет шаблонов. Создайте в сервисном меню.</div>';
+      } else {
+        presets.forEach((p, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "preset-picker-item";
+          btn.innerHTML = `<span>${escHtml(p.name)}</span><span class="preset-picker-item-sub">${p.messages.length} сообщений</span>`;
+          btn.addEventListener("click", () => {
+            applyPreset(p);
+            closePresetPicker();
+          });
+          presetPicker.appendChild(btn);
+        });
+      }
+      presetPicker.classList.add("open");
+      // Position near anchor
+      const r = anchor.getBoundingClientRect();
+      let top = r.bottom + 8;
+      let left = r.left;
+      const pickerW = 240;
+      if (left + pickerW > window.innerWidth - 12) left = window.innerWidth - pickerW - 12;
+      left = Math.max(12, left);
+      if (top + 280 > window.innerHeight - 12) top = Math.max(12, r.top - 280 - 8);
+      presetPicker.style.top = `${top}px`;
+      presetPicker.style.left = `${left}px`;
+    }
+
+    function closePresetPicker() {
+      presetPicker.classList.remove("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      if (!presetPicker.classList.contains("open")) return;
+      if (e.target.closest(".preset-picker")) return;
+      if (e.target.closest(".chat-head-dropdown")) return;
+      closePresetPicker();
+    });
+
+    function applyPreset(preset) {
+      if (!activeSupportTxId) return;
+      const chats = loadSupportChats();
+      const stamp = new Date();
+      chats[activeSupportTxId] = preset.messages.map((m, index) => {
+        if (index > 0) stamp.setMinutes(stamp.getMinutes() + (Number(m.delayMinutes) || 0));
+        return {
+          from: m.role,
+          text: m.text || "",
+          img: m.img || "",
+          time: chatTimeFromDate(stamp),
+        };
+      });
+      saveSupportChats(chats);
+      renderSupportChat();
+      renderSupportAdminList();
+    }
+
+    // Preset Builder
+    const presetBuilderBackdrop = document.getElementById("presetBuilderBackdrop");
+    const presetBuilderClose = document.getElementById("presetBuilderClose");
+    const presetBuilderCancel = document.getElementById("presetBuilderCancel");
+    const presetBuilderSave = document.getElementById("presetBuilderSave");
+    const presetNameInput = document.getElementById("presetNameInput");
+    const presetMsgList = document.getElementById("presetMsgList");
+    const btnAddPresetMsg = document.getElementById("btnAddPresetMsg");
+    const btnNewPreset = document.getElementById("btnNewPreset");
+    const presetList = document.getElementById("presetList");
+
+    let editingPresetIndex = null; // null = new
+    let presetMsgs = []; // [{role: "user"|"support", text: "", img: "", delayMinutes: 0}]
+
+    function openPresetBuilder(index) {
+      editingPresetIndex = index;
+      const presets = loadPresets();
+      if (index !== null && presets[index]) {
+        presetNameInput.value = presets[index].name;
+        presetMsgs = presets[index].messages.map(m => ({ ...m }));
+      } else {
+        presetNameInput.value = "";
+        presetMsgs = [{ role: "user", text: "", img: "", delayMinutes: 0 }];
+      }
+      renderPresetMsgList();
+      presetBuilderBackdrop.classList.add("open");
+      presetBuilderBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closePresetBuilder() {
+      presetBuilderBackdrop.classList.remove("open");
+      presetBuilderBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function renderPresetMsgList() {
+      presetMsgList.innerHTML = "";
+      presetMsgs.forEach((m, i) => {
+        const row = document.createElement("div");
+        row.className = "preset-msg-row";
+        row.innerHTML = `
+          <select class="preset-msg-role" data-pmr="${i}">
+            <option value="user" ${m.role === "user" ? "selected" : ""}>Пользователь</option>
+            <option value="support" ${m.role === "support" ? "selected" : ""}>Техподдержка</option>
+          </select>
+          <textarea class="preset-msg-text" data-pmt="${i}" placeholder="Текст сообщения..." rows="1">${escHtml(m.text)}</textarea>
+          <input class="preset-msg-delay" data-pmdelay="${i}" type="number" min="0" step="1" value="${Number(m.delayMinutes) || 0}" title="Задержка (в минутах)" aria-label="Задержка (в минутах)" />
+          <button class="preset-msg-del" data-pmd="${i}" title="Удалить" type="button">×</button>
+          <div class="preset-msg-tools">
+            <input class="hidden-file" id="presetImg${i}" data-pmimg="${i}" type="file" accept="image/*" />
+            <label class="preset-file-btn" for="presetImg${i}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              Фото
+            </label>
+            <div class="preset-img-preview ${m.img ? "open" : ""}" data-pmpreview="${i}">
+              <img src="${m.img ? escHtml(m.img) : ""}" alt="">
+              <span>${m.img ? "Фото прикреплено" : ""}</span>
+              <button class="preset-img-clear" data-pmclear="${i}" type="button">×</button>
+            </div>
+          </div>
+        `;
+        presetMsgList.appendChild(row);
+      });
+      // Events
+      presetMsgList.querySelectorAll("[data-pmr]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          presetMsgs[Number(sel.dataset.pmr)].role = sel.value;
+        });
+      });
+      presetMsgList.querySelectorAll("[data-pmt]").forEach(ta => {
+        autoResizeTextarea(ta);
+        ta.addEventListener("input", () => {
+          presetMsgs[Number(ta.dataset.pmt)].text = ta.value;
+          autoResizeTextarea(ta);
+        });
+      });
+      presetMsgList.querySelectorAll("[data-pmdelay]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          presetMsgs[Number(inp.dataset.pmdelay)].delayMinutes = Math.max(0, Number(inp.value) || 0);
+        });
+      });
+      presetMsgList.querySelectorAll("[data-pmimg]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const index = Number(inp.dataset.pmimg);
+          const file = inp.files && inp.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            presetMsgs[index].img = String(reader.result || "");
+            renderPresetMsgList();
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+      presetMsgList.querySelectorAll("[data-pmclear]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const index = Number(btn.dataset.pmclear);
+          presetMsgs[index].img = "";
+          renderPresetMsgList();
+        });
+      });
+      presetMsgList.querySelectorAll("[data-pmd]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          presetMsgs.splice(Number(btn.dataset.pmd), 1);
+          renderPresetMsgList();
+        });
+      });
+    }
+
+    btnAddPresetMsg.addEventListener("click", () => {
+      // Read current values from DOM first
+      presetMsgList.querySelectorAll("[data-pmt]").forEach(ta => {
+        presetMsgs[Number(ta.dataset.pmt)].text = ta.value;
+      });
+      presetMsgList.querySelectorAll("[data-pmdelay]").forEach(inp => {
+        presetMsgs[Number(inp.dataset.pmdelay)].delayMinutes = Math.max(0, Number(inp.value) || 0);
+      });
+      presetMsgs.push({ role: "user", text: "", img: "", delayMinutes: 0 });
+      renderPresetMsgList();
+    });
+
+    presetBuilderSave.addEventListener("click", () => {
+      // Sync text values from DOM
+      presetMsgList.querySelectorAll("[data-pmt]").forEach(ta => {
+        presetMsgs[Number(ta.dataset.pmt)].text = ta.value;
+      });
+      presetMsgList.querySelectorAll("[data-pmdelay]").forEach(inp => {
+        presetMsgs[Number(inp.dataset.pmdelay)].delayMinutes = Math.max(0, Number(inp.value) || 0);
+      });
+      const name = (presetNameInput.value || "").trim();
+      if (!name) { presetNameInput.focus(); return; }
+      const msgs = presetMsgs
+        .filter(m => (m.text || "").trim() || m.img)
+        .map(m => ({
+          role: m.role,
+          text: (m.text || "").trim(),
+          img: m.img || "",
+          delayMinutes: Math.max(0, Number(m.delayMinutes) || 0),
+        }));
+      if (!msgs.length) { alert("Добавьте хотя бы одно сообщение или фото."); return; }
+      const presets = loadPresets();
+      const preset = { name, messages: msgs };
+      if (editingPresetIndex !== null && presets[editingPresetIndex]) {
+        presets[editingPresetIndex] = preset;
+      } else {
+        presets.push(preset);
+      }
+      savePresets(presets);
+      renderPresetList();
+      closePresetBuilder();
+    });
+
+    presetBuilderClose.addEventListener("click", closePresetBuilder);
+    presetBuilderCancel.addEventListener("click", closePresetBuilder);
+    presetBuilderBackdrop.addEventListener("click", (e) => { if (e.target === presetBuilderBackdrop) closePresetBuilder(); });
+
+    btnNewPreset.addEventListener("click", () => openPresetBuilder(null));
+
+    function renderPresetList() {
+      if (!presetList) return;
+      const presets = loadPresets();
+      presetList.innerHTML = "";
+      if (presets.length === 0) {
+        presetList.innerHTML = '<div class="hint">Шаблонов пока нет. Создайте первый!</div>';
+        return;
+      }
+      presets.forEach((p, i) => {
+        const item = document.createElement("div");
+        item.className = "preset-item";
+        item.innerHTML = `
+          <div>
+            <div class="preset-item-name">${escHtml(p.name)}</div>
+            <div class="preset-item-count">${p.messages.length} сообщений</div>
+          </div>
+          <div class="preset-item-actions">
+            <button class="btn secondary" type="button" style="padding:7px 10px;font-size:12px;border-radius:10px;" data-preset-edit="${i}">Изменить</button>
+            <button class="btn danger" type="button" style="padding:7px 10px;font-size:12px;border-radius:10px;" data-preset-del="${i}">✕</button>
+          </div>
+        `;
+        presetList.appendChild(item);
+      });
+      presetList.querySelectorAll("[data-preset-edit]").forEach(btn => {
+        btn.addEventListener("click", () => openPresetBuilder(Number(btn.dataset.presetEdit)));
+      });
+      presetList.querySelectorAll("[data-preset-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!confirm("Удалить шаблон?")) return;
+          const ps = loadPresets();
+          ps.splice(Number(btn.dataset.presetDel), 1);
+          savePresets(ps);
+          renderPresetList();
+        });
+      });
+    }
+
+    // Render preset list when secret modal opens
+    const origOpenSecret = openSecret;
+    // Patch openSecret to also render presets
+    function openSecret() {
+      checkSettings = loadCheckSettings();
+      checkMode.value = checkSettings.mode;
+      checkReason.value = checkSettings.reason || "";
+      applyPanelTitle(loadPanelTitle());
+      autoResizeTextarea(checkReason);
+      renderSupportAdminList();
+      renderPlatformManager();
+      renderPresetList();
+      secretBackdrop.classList.add("open");
+      secretBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    // ===== MSG QUICK ACTIONS (edit/delete buttons on hover) =====
+    // Patch renderMessagesTo to add .msg-actions
+    const _origRenderMessagesTo = renderMessagesTo;
+    function renderMessagesTo(box, messages, txId, textareaEl, indicatorEl, labelEl) {
+      box.innerHTML = "";
+      if (!messages.length) return;
+      let lastDate = "";
+      messages.forEach((m, index) => {
+        const d = (m.time || "").split(" ")[0] || "";
+        if (d && d !== lastDate) {
+          lastDate = d;
+          const sep = document.createElement("div");
+          sep.className = "chat-date-sep";
+          sep.textContent = d;
+          box.appendChild(sep);
+        }
+        const wrap = document.createElement("div");
+        wrap.className = `msg-wrap ${m.from === "user" ? "user" : "support"}`;
+
+        const senderEl = document.createElement("div");
+        senderEl.className = "msg-sender";
+        senderEl.textContent = m.from === "user" ? "Вы" : "Техподдержка";
+        wrap.appendChild(senderEl);
+
+        const bubble = document.createElement("div");
+        bubble.className = "msg";
+        if (m.text) {
+          const textNode = document.createTextNode(m.text);
+          bubble.appendChild(textNode);
+        }
+        if (m.img) {
+          const img = document.createElement("img");
+          img.src = m.img;
+          bubble.appendChild(img);
+        }
+        wrap.appendChild(bubble);
+
+        const footer = document.createElement("div");
+        footer.className = "msg-footer";
+        const timeEl = document.createElement("span");
+        timeEl.className = "msg-time";
+        timeEl.textContent = m.time || "00:00";
+        timeEl.dataset.txid = txId;
+        timeEl.dataset.index = index;
+        timeEl.title = "Нажми для изменения времени";
+        timeEl.addEventListener("click", () => editMessageTime(txId, index));
+        footer.appendChild(timeEl);
+        wrap.appendChild(footer);
+
+        const actions = document.createElement("div");
+        actions.className = "msg-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.className = "msg-action-btn";
+        editBtn.title = "Изменить";
+        editBtn.type = "button";
+        editBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+        editBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          startChatEdit(txId, index, box, textareaEl, indicatorEl, labelEl);
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "msg-action-btn danger";
+        delBtn.title = "Удалить";
+        delBtn.type = "button";
+        delBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>`;
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          deleteChatMessage(txId, index);
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        wrap.appendChild(actions);
+
+        addMessageContextMenu(wrap, txId, index, box, textareaEl, indicatorEl, labelEl);
+        box.appendChild(wrap);
+      });
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // Override ESC handler is handled above in the main ESC listener
+  </script>
+</body>
+</html>
